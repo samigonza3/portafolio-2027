@@ -19,7 +19,11 @@ if (!existsSync(resolve(DIST, 'index.html'))) {
 
 const { seo, posts, faqs, herramientas, contacto } = await loadData();
 const { SITE_URL, SITE_NAME, PAGES } = seo;
-const template = readFileSync(resolve(DIST, 'index.html'), 'utf8');
+// El CSS va dentro del HTML para que no haya solicitudes que bloqueen el render.
+const template = readFileSync(resolve(DIST, 'index.html'), 'utf8').replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+  (_, href) => `<style>${readFileSync(resolve(DIST, href.slice(1)), 'utf8')}</style>`
+);
 
 // Formularios ocultos de Netlify Forms: solo se dejan en la home para no
 // duplicarlos en cada página.

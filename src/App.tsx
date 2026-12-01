@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Suspense } from 'react';
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Megaphone,
@@ -17,24 +17,14 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
-import BlogPost from './components/BlogPost';
-import Blog from './components/Blog';
-import GoogleAdsChecklist from './components/GoogleAdsChecklist';
-import FoundationalDocsTool from './components/FoundationalDocsTool';
-import RutaClaraDiagnostico, { type RutaClaraLead } from './components/RutaClaraDiagnostico';
-import DropshippingMentoria from './components/DropshippingMentoria';
-import MentoriaPrivada from './components/MentoriaPrivada';
+import type { RutaClaraLead } from './components/RutaClaraDiagnostico';
+import { Paginas } from './rutas';
 import { posts } from './data/posts';
 import { CONTACTO } from './data/contacto';
 import RouteMeta from './components/RouteMeta';
 import CookieBanner from './components/CookieBanner';
 import NotFound from './components/NotFound';
 import Gracias from './components/Gracias';
-import { PoliticaPrivacidad, TerminosCondiciones } from './components/LegalPage';
-import AdminCalendario from './components/AdminCalendario';
-import ReservarEspacio from './components/ReservarEspacio';
-import TextReaderTool from './components/TextReaderTool';
-import Herramientas from './components/Herramientas';
 import { herramientas, herramientasPrincipales, herramientasOtras, ACADEMY_URL, type Herramienta } from './data/herramientas';
 
 const services = [
@@ -76,7 +66,7 @@ const experiences = [
     period: '2026 — Actualidad',
     description:
       'Lidero la ejecución de TikTok Ads para tres cuentas del sector automotriz financiero en Estados Unidos y apoyo campañas de Meta y Microsoft Advertising, combinando optimización de campañas con analítica de datos para maximizar el retorno por lead.',
-    logo: '/ifmg-logo.webp',
+    logo: '/ifmg-logo-256.webp',
   },
   {
     company: 'Smartmuscle Lab',
@@ -264,9 +254,21 @@ function Starfield() {
     let last: { x: number; y: number } | null = null;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+    // Colores del tema: se leen una vez y solo se releen si cambia el tema
+    // (getComputedStyle en cada fotograma fuerza recálculo de estilos).
+    let dot = '';
+    let head = '';
+    const readColors = () => {
+      const css = getComputedStyle(document.documentElement);
+      dot = `rgb(${css.getPropertyValue('--star-dot').trim() || '127, 168, 255'})`;
+      head = css.getPropertyValue('--star-head').trim() || '220, 232, 255';
+    };
+    let visible = true;
+
+    // El tamaño llega desde ResizeObserver, sin leer offsetWidth/offsetHeight.
+    const resize = (width: number, height: number) => {
+      canvas.width = Math.round(width);
+      canvas.height = Math.round(height);
       const density = (canvas.width * canvas.height) / 9000;
       stars = Array.from({ length: Math.floor(density) }, () => ({
         x: Math.random() * canvas.width,
@@ -321,10 +323,6 @@ function Starfield() {
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // Colores según el tema activo (variables --star-dot / --star-head en index.css).
-      const css = getComputedStyle(document.documentElement);
-      const dot = `rgb(${css.getPropertyValue('--star-dot').trim() || '127, 168, 255'})`;
-      const head = css.getPropertyValue('--star-head').trim() || '220, 232, 255';
       ctx.fillStyle = dot;
       stars.forEach((s) => {
         s.a += s.da;
@@ -410,12 +408,34 @@ function Starfield() {
       }
 
       ctx.globalAlpha = 1;
-      if (!reduce) raf = requestAnimationFrame(draw);
+      if (!reduce && visible) raf = requestAnimationFrame(draw);
+    };
+    const redraw = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(draw);
     };
 
-    window.addEventListener('resize', resize);
-    resize();
-    draw();
+    const sizeObserver = new ResizeObserver(([entry]) => {
+      if (!dot) readColors();
+      resize(entry.contentRect.width, entry.contentRect.height);
+      redraw();
+    });
+    sizeObserver.observe(canvas);
+
+    // La animación se detiene cuando el hero sale de la pantalla.
+    const viewObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && dot) redraw();
+      else cancelAnimationFrame(raf);
+    });
+    viewObserver.observe(canvas);
+
+    // Colores según el tema activo (variables --star-dot / --star-head en index.css).
+    const themeObserver = new MutationObserver(() => {
+      readColors();
+      redraw();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     if (!reduce) {
       host.addEventListener('mousemove', onMove);
       host.addEventListener('mouseleave', onLeave);
@@ -423,7 +443,9 @@ function Starfield() {
     }
 
     return () => {
-      window.removeEventListener('resize', resize);
+      sizeObserver.disconnect();
+      viewObserver.disconnect();
+      themeObserver.disconnect();
       host.removeEventListener('mousemove', onMove);
       host.removeEventListener('mouseleave', onLeave);
       host.removeEventListener('click', onClick);
@@ -495,7 +517,7 @@ function useParallax(speed: number, zoom: number) {
       }
     };
 
-    apply();
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
@@ -517,7 +539,11 @@ function HeroPhoto({
   parallaxSpeed = 0.1,
   zoom = 1.15,
   position = 'center',
+  widths,
+  sizes,
 }: {
+  widths: number[];
+  sizes: string;
   src: string;
   alt: string;
   className?: string;
@@ -531,11 +557,14 @@ function HeroPhoto({
     <div className={`relative overflow-hidden rounded-card border border-star-light/15 ${className}`}>
       <img
         ref={imgRef}
-        src={src}
+        src={src.replace('.webp', `-${widths[widths.length - 1]}.webp`)}
+        srcSet={widths.map((w) => `${src.replace('.webp', `-${w}.webp`)} ${w}w`).join(', ')}
+        sizes={sizes}
         alt={alt}
         className="absolute inset-0 w-full h-full object-cover will-change-transform"
         style={{ objectPosition: position }}
-        loading="eager"
+        loading="lazy"
+        decoding="async"
       />
       <div
         className="absolute inset-0"
@@ -1108,6 +1137,8 @@ function HomePage() {
             </h1>
             <HeroPhoto
               src="/hero-docencia.webp"
+              widths={[480, 720, 946]}
+              sizes="(min-width: 768px) 560px, 92vw"
               alt="Samuel con un grupo de sus estudiantes universitarios después de una clase"
               className="h-56 md:h-72"
               parallaxSpeed={0.08}
@@ -1117,6 +1148,8 @@ function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-[0.75fr_1.25fr_1.25fr_0.75fr] gap-4 md:gap-5 mt-4 md:mt-5 items-center">
             <HeroPhoto
               src="/hero-graduacion.webp"
+              widths={[480, 720, 960]}
+              sizes="(min-width: 768px) 240px, 50vw"
               alt="Samuel en su grado como magíster en Tecnologías de la Información para la Analítica de Datos, Universidad de San Buenaventura Cali, mostrando su diploma junto a dos personas"
               className="h-24 md:h-32 order-2 md:order-none"
               parallaxSpeed={0.06}
@@ -1131,6 +1164,8 @@ function HomePage() {
             </h2>
             <HeroPhoto
               src="/hero-tesis.webp"
+              widths={[400, 640, 900]}
+              sizes="(min-width: 768px) 240px, 50vw"
               alt="Samuel presentando su trabajo de grado en la Universidad de San Buenaventura Cali"
               className="h-24 md:h-32 order-2 md:order-none"
               parallaxSpeed={0.11}
@@ -1544,26 +1579,28 @@ export default function App() {
       <ScrollToTop />
       <RouteMeta />
       {!isLandingPage && <NavBar tema={tema} alternar={alternar} forzado={forzado} />}
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogPost />} />
-        <Route path="/herramientas/foundational-docs" element={<FoundationalDocsTool />} />
-        <Route path="/mentoria-dropshipping" element={<DropshippingMentoria />} />
-        <Route path="/empieza-aqui-tu-mentoria" element={<MentoriaPrivada />} />
-        <Route path="/google-ads-checklist" element={<GoogleAdsChecklist />} />
-        <Route path="/recursos/google-ads-checklist" element={<GoogleAdsChecklist />} />
-        <Route path="/diagnostico" element={<RutaClaraDiagnostico onLead={enviarLeadRutaClara} />} />
-        <Route path="/recursos/ruta-clara" element={<RutaClaraDiagnostico onLead={enviarLeadRutaClara} />} />
-        <Route path="/privacidad" element={<PoliticaPrivacidad />} />
-        <Route path="/terminos" element={<TerminosCondiciones />} />
-        <Route path="/gracias" element={<Gracias />} />
-        <Route path="/reservar-espacio" element={<ReservarEspacio />} />
-        <Route path="/admin/calendario" element={<AdminCalendario />} />
-        <Route path="/herramientas" element={<Herramientas />} />
-        <Route path="/herramientas/text-reader" element={<TextReaderTool />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={<div className="min-h-screen bg-space-950" />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/blog" element={<Paginas.Blog />} />
+          <Route path="/blog/:slug" element={<Paginas.BlogPost />} />
+          <Route path="/herramientas/foundational-docs" element={<Paginas.FoundationalDocsTool />} />
+          <Route path="/mentoria-dropshipping" element={<Paginas.DropshippingMentoria />} />
+          <Route path="/empieza-aqui-tu-mentoria" element={<Paginas.MentoriaPrivada />} />
+          <Route path="/google-ads-checklist" element={<Paginas.GoogleAdsChecklist />} />
+          <Route path="/recursos/google-ads-checklist" element={<Paginas.GoogleAdsChecklist />} />
+          <Route path="/diagnostico" element={<Paginas.RutaClaraDiagnostico onLead={enviarLeadRutaClara} />} />
+          <Route path="/recursos/ruta-clara" element={<Paginas.RutaClaraDiagnostico onLead={enviarLeadRutaClara} />} />
+          <Route path="/privacidad" element={<Paginas.PoliticaPrivacidad />} />
+          <Route path="/terminos" element={<Paginas.TerminosCondiciones />} />
+          <Route path="/gracias" element={<Gracias />} />
+          <Route path="/reservar-espacio" element={<Paginas.ReservarEspacio />} />
+          <Route path="/admin/calendario" element={<Paginas.AdminCalendario />} />
+          <Route path="/herramientas" element={<Paginas.Herramientas />} />
+          <Route path="/herramientas/text-reader" element={<Paginas.TextReaderTool />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
       {!isLandingPage && <Footer />}
       <CookieBanner />
     </>

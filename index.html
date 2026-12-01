@@ -30,9 +30,18 @@
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
       if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      n.queue=[];
+      // fbevents.js se descarga después del render: con la primera
+      // interacción o 2 s después de "load". Los eventos quedan en cola.
+      var done=false,ev=['pointerdown','keydown','touchstart','scroll'];
+      function load(){if(done)return;done=true;
+        ev.forEach(function(x){f.removeEventListener(x,load)});
+        t=b.createElement(e);t.async=!0;t.src=v;
+        s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      ev.forEach(function(x){f.addEventListener(x,load,{passive:true})});
+      function later(){setTimeout(load,2000)}
+      if(b.readyState==='complete')later();else f.addEventListener('load',later);
+      }(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       var fbConsent = null;
       try { fbConsent = localStorage.getItem('cookie-consent'); } catch (e) {}
@@ -41,10 +50,12 @@
       fbq('track', 'PageView');
     </script>
     <meta charset="UTF-8" />
+    <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Tema: oscuro por defecto; aplica el claro guardado antes de pintar para evitar parpadeo (ver useTema en App.tsx). -->
     <script>
       try {
-        if (localStorage.getItem('theme') === 'light' && !/^/(mentoria-dropshipping|empieza-aqui-tu-mentoria|reservar-espacio|admin/calendario|herramientas/text-reader|google-ads-checklist|recursos/google-ads-checklist)/?$/.test(location.pathname)) {
+        if (localStorage.getItem('theme') === 'light' && !/^\/(mentoria-dropshipping|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|google-ads-checklist|recursos\/google-ads-checklist)\/?$/.test(location.pathname)) {
           document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (e) {}
