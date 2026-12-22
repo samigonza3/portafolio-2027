@@ -8,6 +8,7 @@ import {
   RotateCcw,
   XCircle,
 } from 'lucide-react';
+import { BLUEPRINT, GRUPO_NOMBRE, WHATSAPP_LINK, WHATSAPP_SAMUEL } from '../data/oferta';
 
 // ============================================================
 // Ruta Clara · Diagnóstico para Vender en Internet
@@ -25,12 +26,6 @@ import {
 const CONFIG = {
   marca: 'Diagnóstico para Vender en Internet',
   trm: 4000,
-  links: {
-    mentoria: '/#contacto',
-    escala: '/#contacto',
-    checklist: '/recursos/google-ads-checklist',
-    blog: '/blog',
-  },
   umbrales: {
     conversion: { bueno: 0.02, atencion: 0.01 },
     cpaSobreTicket: { bueno: 0.2, atencion: 0.35 },
@@ -40,10 +35,9 @@ const CONFIG = {
   facturacionEscalaUSD: 10000,
 };
 
-// En el original esta función recibía el diagnóstico (para armar un
-// mensaje de WhatsApp) pero siempre devolvía "/#contacto".
-function urlContacto(): string {
-  return '/#contacto';
+// Abre el WhatsApp de Samuel con el mensaje ya escrito y el resultado.
+function urlWhatsApp(mensaje: string): string {
+  return `https://wa.me/${WHATSAPP_SAMUEL}?text=${encodeURIComponent(mensaje)}`;
 }
 
 const STORAGE_KEY = 'ruta_clara_v3';
@@ -1274,73 +1268,79 @@ const RUTA: [string, string][] = [
   ['Rentabilidad y escala', 'Entrega, utilidad neta y llevar lo que funciona a más presupuesto.'],
 ];
 
-interface Cta {
-  titulo: string;
-  texto: string;
+interface BotonCta {
   label: string;
   url: string;
   destino: string;
-  secundario?: { label: string; url: string; destino: string };
+}
+
+interface Cta {
+  titulo: string;
+  texto: string;
+  principal: BotonCta;
+  secundario?: BotonCta;
 }
 
 function siguientePaso(d: Diagnostico): Cta {
-  const info = infoDimension(d.rama, d.cuello.id, d.sinEnvio);
-  const links = CONFIG.links;
+  const cuello = infoDimension(d.rama, d.cuello.id, d.sinEnvio).nombre.toLowerCase();
+  const resultado = `Mi resultado fue ${d.global} de 100 y mi punto más débil es ${cuello}.`;
+  const mentoria: BotonCta = {
+    label: 'Comienza tu mentoría 1:1',
+    url: urlWhatsApp(`Hola Samuel, hice el diagnóstico y quiero comenzar la mentoría 1:1. ${resultado}`),
+    destino: 'mentoria_whatsapp',
+  };
+  const blueprint: BotonCta = {
+    label: 'Comprar el Blueprint',
+    url: urlWhatsApp(`Hola Samuel, hice el diagnóstico y quiero el ${BLUEPRINT.nombre}. ${resultado}`),
+    destino: 'blueprint_whatsapp',
+  };
+  const grupo: BotonCta = { label: 'Únete al grupo gratis', url: WHATSAPP_LINK, destino: 'grupo_whatsapp' };
+
   switch (d.tier) {
     case 'ESCALA':
       return {
         titulo: 'Tu negocio ya funciona. Ahora necesita estructura.',
-        texto: `Facturas de forma constante y tu punto más débil es ${info.nombre.toLowerCase()}. En esta etapa lo que más rinde es una revisión con datos de tus cuentas, tu estructura de costos y tus procesos, para crecer sin que todo dependa de ti.`,
-        label: 'Agendar una sesión de escala',
-        url: urlContacto(),
-        destino: 'escala_whatsapp',
-        secundario: { label: 'Ver cómo trabajo con operadores', url: links.escala, destino: 'escala_pagina' },
+        texto: `Facturas de forma constante y tu punto más débil es ${cuello}. En la mentoría revisamos con datos tus cuentas, tus costos y tus procesos, para crecer sin que todo dependa de ti.`,
+        principal: mentoria,
+        secundario: grupo,
       };
     case 'MENOR':
       return {
         titulo: 'Tu siguiente paso empieza en casa.',
         texto:
           'No trabajo con menores de edad sin sus padres en la conversación. Este negocio requiere capital y decisiones que hoy no son solo tuyas. Muéstrales este diagnóstico, y si quieren entender de qué se trata, hablamos todos juntos.',
-        label: 'Hablar con Samuel junto a mis padres',
-        url: urlContacto(),
-        destino: 'menor_whatsapp',
+        principal: {
+          label: 'Hablar con Samuel junto a mis padres',
+          url: urlWhatsApp('Hola Samuel, soy menor de edad, hice el diagnóstico y mis padres quieren hablar contigo.'),
+          destino: 'menor_whatsapp',
+        },
       };
     case 'A':
       return {
         titulo: 'Tienes con qué avanzar. Te falta método en un punto concreto.',
-        texto: `Tus números muestran recursos para crecer y un freno claro en ${info.nombre.toLowerCase()}. Escríbeme con este resultado: reviso tu caso y te digo con honestidad si el acompañamiento tiene sentido para ti.`,
-        label: 'Hablar con Samuel',
-        url: urlContacto(),
-        destino: 'a_whatsapp',
+        texto: `Tus respuestas muestran recursos para avanzar y un freno claro en ${cuello}. Escríbeme por WhatsApp con este resultado: reviso tu caso y te digo con honestidad si la mentoría tiene sentido para ti.`,
+        principal: mentoria,
+        secundario: blueprint,
       };
     case 'B':
       return {
         titulo: 'Estás cerca. Arregla tu cuello de botella antes de invertir más.',
-        texto:
-          'Aplica las acciones de arriba durante 14 días y mide otra vez. Si quieres hacerlo con alguien que revise tus números cada semana, mira cómo funciona el acompañamiento.',
-        label: 'Ver cómo funciona el acompañamiento',
-        url: links.mentoria,
-        destino: 'b_mentoria',
-        secundario: { label: '¿Prefieres hablar directo? Escríbeme aquí.', url: urlContacto(), destino: 'b_whatsapp' },
+        texto: `Aplica las acciones de arriba durante 14 días y mide otra vez. El Blueprint (${BLUEPRINT.precio}, pago único) te da el orden completo para hacerlo por tu cuenta. Si prefieres que alguien revise tus números contigo, está la mentoría.`,
+        principal: blueprint,
+        secundario: mentoria,
       };
     case 'C':
       return {
-        titulo: 'Todavía no es momento de pagar acompañamiento 1:1.',
-        texto:
-          'Hoy el capital no alcanza para ejecutar el método completo con pauta, y entrar a algo que no puedes ejecutar frustra. Aplica las acciones de 14 días, aprende con contenido en orden y vuelve a hacer el diagnóstico cuando cambien tus números.',
-        label: 'Aprender con mi contenido',
-        url: links.blog,
-        destino: 'c_blog',
-        secundario: { label: 'Recurso gratis: checklist de Google Ads', url: links.checklist, destino: 'c_checklist' },
+        titulo: 'Todavía no es momento de pagar una mentoría.',
+        texto: `Hoy el capital no alcanza para ejecutar el método completo con pauta. Aplica las acciones de 14 días y entra a ${GRUPO_NOMBRE}, el grupo gratis de WhatsApp donde puedes preguntar lo básico y recibir una lección por semana.`,
+        principal: grupo,
+        secundario: blueprint,
       };
     default:
       return {
         titulo: 'Tu siguiente paso no es comprar nada. Es preparar el terreno.',
-        texto:
-          'Hoy no tienes el tiempo o las condiciones para ejecutar esto bien, y prefiero decírtelo a que pierdas dinero. Empieza por las acciones de 14 días y vuelve a hacer el diagnóstico cuando las termines.',
-        label: 'Leer el blog',
-        url: links.blog,
-        destino: 'd_blog',
+        texto: `Hoy no tienes el tiempo o las condiciones para ejecutar esto bien, y prefiero decírtelo a que pierdas dinero. Empieza por las acciones de 14 días y entra a ${GRUPO_NOMBRE}, el grupo gratis de WhatsApp, para no hacerlo sin compañía.`,
+        principal: grupo,
       };
   }
 }
@@ -2313,16 +2313,16 @@ function Resultado({
           <h2 className="text-2xl md:text-3xl font-extrabold leading-tight">{cta.titulo}</h2>
           <p className="text-ice">{cta.texto}</p>
           <EnlaceCta
-            url={cta.url}
+            url={cta.principal.url}
             className="btn-star w-full justify-center"
-            onClick={() => track('rc_cta', { destino: cta.destino, nivel: d.tier })}
+            onClick={() => track('rc_cta', { destino: cta.principal.destino, nivel: d.tier })}
           >
-            {cta.label} <ArrowRight className="w-4 h-4" />
+            {cta.principal.label} <ArrowRight className="w-4 h-4" />
           </EnlaceCta>
           {cta.secundario && (
             <EnlaceCta
               url={cta.secundario.url}
-              className="block text-center text-sm text-muted underline underline-offset-4 hover:text-frost"
+              className="btn-ghost w-full justify-center"
               onClick={() => track('rc_cta', { destino: cta.secundario?.destino, nivel: d.tier })}
             >
               {cta.secundario.label}
