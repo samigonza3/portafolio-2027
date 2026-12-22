@@ -216,7 +216,13 @@ function headBlock({ title, description, path, noindex, ogType = 'website', grap
 const SHELL_STYLE =
   '<style>#root .pre{background:#040817;color:#dbe4ff;font-family:system-ui,sans-serif;line-height:1.6;min-height:100vh;padding:24px;max-width:860px;margin:0 auto}#root .pre a{color:#7fa8ff}#root .pre nav a{margin-right:14px}</style>';
 
-function shell(inner) {
+// El diagnóstico es landing: su versión estática también va solo con el logo.
+const SOLO_LOGO = ['/diagnostico', '/recursos/ruta-clara'];
+
+function shell(inner, path) {
+  if (SOLO_LOGO.includes(path)) {
+    return `${SHELL_STYLE}<div class="pre"><header><a href="/">${SITE_NAME}</a></header><main>${inner}</main></div>`;
+  }
   const nav = NAV.map(([n, p]) => `<a href="${p}">${esc(n)}</a>`).join('');
   return `${SHELL_STYLE}<div class="pre"><header><nav aria-label="Principal">${nav}</nav></header><main>${inner}</main><footer><p>© ${new Date().getFullYear()} ${SITE_NAME} · Cali, Colombia · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a></p></footer></div>`;
 }
@@ -229,7 +235,7 @@ function pageHtml(page, bodyInner, { ogType, graph, isHome }) {
     .replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
     .replace(/<meta\s+(?:property|name)="(?:og:|twitter:)[^"]*"[^>]*>\s*/gi, '');
   html = html.replace('</head>', `    ${headBlock({ ...page, ogType, graph })}\n  </head>`);
-  html = html.replace('<div id="root"></div>', `<div id="root">${shell(bodyInner)}</div>`);
+  html = html.replace('<div id="root"></div>', `<div id="root">${shell(bodyInner, page.path)}</div>`);
   html = html.replace('<!--FORMS-->', isHome ? FORMS : '');
   return html;
 }
