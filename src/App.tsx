@@ -678,12 +678,14 @@ function HerramientasMenu() {
   );
 }
 
-// Cabecera del diagnóstico: solo el logo, sin enlaces que saquen al visitante.
+// Cabecera del diagnóstico: solo el logo, que lleva al inicio.
 function CabeceraLogo() {
   return (
     <header className="bg-space-950 border-b border-star-light/15">
       <div className="h-16 px-6 flex items-center justify-center">
-        <span className="font-sans font-extrabold text-lg tracking-tight text-frost whitespace-nowrap">Samuel González</span>
+        <Link to="/" className="font-sans font-extrabold text-lg tracking-tight text-frost whitespace-nowrap">
+          Samuel González
+        </Link>
       </div>
     </header>
   );
