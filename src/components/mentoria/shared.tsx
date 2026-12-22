@@ -27,12 +27,12 @@ export function FieldError({ message }: { message?: string }) {
 }
 
 
-// Pregunta de filtro para la llamada: cuántos pedidos al día saca hoy.
+// Pregunta de filtro para la llamada: cuántas ventas al día hace hoy.
 const PEDIDOS_OPCIONES = [
   'Todavía no vendo nada (estoy empezando)',
-  'Entre 1 y 5 pedidos al día',
-  'Entre 6 y 20 pedidos al día',
-  'Más de 20 pedidos al día',
+  'Entre 1 y 5 ventas al día',
+  'Entre 6 y 20 ventas al día',
+  'Más de 20 ventas al día',
 ];
 
 function todayISO() {
@@ -167,7 +167,7 @@ export function BookingForm({ origen }: { origen: string }) {
 
       <fieldset>
         <legend className="block text-sm font-semibold text-ice mb-2">
-          ¿Cuántos pedidos al día sacas hoy?
+          ¿Cuántas ventas haces al día hoy?
         </legend>
         <div className="grid sm:grid-cols-2 gap-2.5">
           {PEDIDOS_OPCIONES.map((op) => (

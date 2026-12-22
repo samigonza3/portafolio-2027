@@ -44,7 +44,7 @@ const PASOS = [
     cuando: 'Hoy',
     titulo: 'Solicitas tu cupo',
     texto:
-      'Llenas el formulario de abajo con una fecha tentativa, tu correo y cuántos pedidos sacas hoy. Toma menos de un minuto.',
+      'Llenas el formulario de abajo con una fecha tentativa, tu correo y cuántas ventas haces hoy. Toma menos de un minuto.',
   },
   {
     icon: PhoneCall,
@@ -64,21 +64,21 @@ const PASOS = [
     cuando: 'Semana 1',
     titulo: 'Sesión de diagnóstico y plan',
     texto:
-      'Revisamos en qué etapa estás, tu producto o nicho, tu capital, tu tiempo disponible y la meta del mes. Sales con un plan de trabajo concreto.',
+      'Revisamos en qué etapa estás, lo que vendes o quieres vender, tu capital, tu tiempo disponible y la meta del mes. Sales con un plan de trabajo concreto.',
   },
   {
     icon: Dumbbell,
     cuando: 'Semanas 1 a 3',
     titulo: 'Tareas y plan de entrenamiento',
     texto:
-      'Ejecutas con tareas claras y priorizadas: qué montar, qué probar y qué medir. Nada de teoría suelta, todo aterrizado a tu tienda.',
+      'Ejecutas con tareas claras y priorizadas: qué montar, qué probar y qué medir. Nada de teoría suelta, todo aterrizado a lo que vendes.',
   },
   {
     icon: LineChart,
     cuando: 'Semana 3',
     titulo: 'Sesión de lectura de números',
     texto:
-      'Miramos tu tasa de entrega, tu CPA real frente al CPA máximo y tus creativos: qué apagar, qué mantener y qué escalar.',
+      'Miramos cuánto te cuesta cada venta, cuánto te queda y qué contenido la trae: qué apagar, qué mantener y qué escalar.',
   },
   {
     icon: RefreshCcw,
@@ -98,7 +98,7 @@ const FORMATO = [
   {
     icon: Video,
     titulo: 'Por videollamada',
-    texto: 'Desde cualquier país. Compartimos pantalla y trabajamos directamente sobre tu tienda y tus cuentas.',
+    texto: 'Desde cualquier país. Compartimos pantalla y trabajamos directamente sobre tu página y tus cuentas.',
   },
   {
     icon: ListChecks,
@@ -108,23 +108,23 @@ const FORMATO = [
   {
     icon: SearchCheck,
     titulo: 'Revisión experta',
-    texto: 'Tu tienda, tus campañas y tus números revisados por alguien que opera tiendas y pauta todos los días.',
+    texto: 'Tu oferta, tus campañas y tus números revisados por alguien que opera tiendas y pauta todos los días.',
   },
 ];
 
 const TEMAS = [
-  { icon: Package, titulo: 'Producto', texto: 'Criterios de nicho y filtros para elegir qué vender.' },
-  { icon: Store, titulo: 'Tienda', texto: 'Estructura de la tienda y de la página de venta.' },
+  { icon: Package, titulo: 'Qué vender', texto: 'Producto físico, artesanía, algo digital o un servicio, y cómo elegir.' },
+  { icon: Store, titulo: 'Dónde vender', texto: 'Tienda, página de venta, redes o marketplace, según tu caso.' },
   { icon: Clapperboard, titulo: 'Contenido', texto: 'Creativos, hooks y cómo estudiar lo que funciona.' },
   { icon: Megaphone, titulo: 'Pauta', texto: 'Meta y TikTok, estructura de campañas y reglas de apagado.' },
-  { icon: MessageSquareText, titulo: 'Confirmación', texto: 'Filtros antes de despachar y guiones de WhatsApp.' },
-  { icon: Truck, titulo: 'Logística', texto: 'Transportadoras, novedades y flujo de caja.' },
-  { icon: Calculator, titulo: 'Números', texto: 'CPA máximo, tasa de entrega y ROAS de equilibrio.' },
+  { icon: MessageSquareText, titulo: 'Confirmación', texto: 'Cómo asegurar cada venta y guiones de WhatsApp.' },
+  { icon: Truck, titulo: 'Entrega', texto: 'Envíos y novedades, o cómo entregas un archivo o un servicio.' },
+  { icon: Calculator, titulo: 'Números', texto: 'Precio, costo por venta y cuánto te queda de verdad.' },
   { icon: TrendingUp, titulo: 'Escalado', texto: 'Cuándo y cómo escalar sin quemar el margen.' },
 ];
 
 const PARA_TI = [
-  'Ya arrancaste tu tienda o leíste el Blueprint y quieres ejecutar con acompañamiento.',
+  'Ya empezaste a vender o leíste el Blueprint y quieres ejecutar con acompañamiento.',
   'Tienes capital para probar y puedes dedicarle tiempo todos los días.',
   'Quieres decidir con números y no por intuición.',
   'Estás dispuesto a hacer las tareas entre sesiones.',
@@ -132,8 +132,8 @@ const PARA_TI = [
 
 const NO_ES = [
   'Buscas hacerte rico rápido o una cifra de ingresos garantizada.',
-  'No tienes presupuesto para pauta ni para probar productos.',
-  'Quieres que alguien monte y opere la tienda por ti: esto no es una agencia.',
+  'No tienes presupuesto para pauta ni para hacer pruebas.',
+  'Quieres que alguien monte y opere el negocio por ti: esto no es una agencia.',
 ];
 
 const CONDICIONES = [
@@ -145,7 +145,7 @@ const CONDICIONES = [
   {
     label: 'Requisitos',
     valor:
-      'Haber leído el Blueprint o hecho el Diagnóstico para Dropshippers, y contar con el capital y el tiempo mínimos que plantea la guía para probar',
+      'Haber leído el Blueprint o hecho el Diagnóstico para Vender en Internet, y contar con el capital y el tiempo mínimos que plantea la guía para probar',
   },
   { label: 'Agenda', valor: 'Las sesiones se agendan y se reprograman de común acuerdo, avisando con anticipación' },
   { label: 'Garantía', valor: 'No hay garantía de ingresos ni de resultados: dependen de tu ejecución y tu mercado' },
@@ -170,7 +170,7 @@ export default function MentoriaPrivada() {
     <div className="min-h-screen bg-gradient-to-b from-black via-space-950 to-nebula text-frost">
       <div className="bg-gradient-to-r from-teal-400 to-emerald-400 text-black text-center py-2.5 px-3">
         <p className="label-mono !text-black !tracking-wide text-[11px] sm:text-xs font-bold">
-          Mentoría privada de dropshipping · {MENTORIA.cupos} cupos al mes
+          Mentoría privada para vender en internet · {MENTORIA.cupos} cupos al mes
         </p>
       </div>
 
@@ -185,14 +185,14 @@ export default function MentoriaPrivada() {
           <h1 className="display-xl text-4xl sm:text-5xl md:text-7xl mt-6 mb-6">
             Deja de probar solo.{' '}
             <span className="text-teal-300 drop-shadow-[0_0_18px_rgba(45,212,191,0.45)]">
-              Construye tu tienda
+              Vende en internet
             </span>{' '}
             con acompañamiento
           </h1>
           <p className="text-ice text-base md:text-lg max-w-2xl mx-auto mb-9">
             {MENTORIA.horasMes} horas al mes conmigo para decidir qué probar, qué apagar y qué
-            escalar con tus propios números, con tareas y un plan de entrenamiento hecho para tu
-            tienda.
+            escalar con tus propios números, con tareas y un plan de entrenamiento hecho para lo
+            que vendes, sea un producto o un servicio.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mb-10">
             <a href="#reservar" className={btnTeal}>
@@ -433,7 +433,7 @@ export default function MentoriaPrivada() {
           </p>
           <p>
             Los resultados mencionados son propios, no típicos ni garantizados: dependen de tu
-            esfuerzo, producto, mercado y ejecución. Todo negocio implica riesgo.
+            esfuerzo, oferta, mercado y ejecución. Todo negocio implica riesgo.
           </p>
           <p>
             © {new Date().getFullYear()} Samuel González ·{' '}

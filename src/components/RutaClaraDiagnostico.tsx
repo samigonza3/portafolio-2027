@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 
 // ============================================================
-// Ruta Clara · Diagnóstico de tu tienda
+// Ruta Clara · Diagnóstico para Vender en Internet
 // Reconstruido desde el bundle publicado (preview-BWzyR-M1.js).
 // Preguntas, opciones, pesos, umbrales, fórmulas de puntaje, tiers,
 // textos de resultado y acciones del plan de 14 días son literales
@@ -23,7 +23,7 @@ import {
 // ---------- Configuración ----------
 
 const CONFIG = {
-  marca: 'Diagnóstico para Dropshippers',
+  marca: 'Diagnóstico para Vender en Internet',
   trm: 4000,
   links: {
     mentoria: '/#contacto',
@@ -46,7 +46,7 @@ function urlContacto(): string {
   return '/#contacto';
 }
 
-const STORAGE_KEY = 'ruta_clara_v2';
+const STORAGE_KEY = 'ruta_clara_v3';
 
 // ---------- Tipos ----------
 
@@ -74,6 +74,8 @@ interface Pregunta {
   rama?: Rama;
   texto: string;
   ayuda?: string;
+  /** Texto y ayuda cuando no hay envíos (producto digital o servicio). */
+  sinEnvio?: { texto?: string; ayuda?: string };
   tipo: TipoPregunta;
   opciones?: Opcion[];
   opcionesDe?: (r: Respuestas) => Opcion[];
@@ -96,6 +98,8 @@ interface Metrica {
 
 interface Diagnostico {
   rama: Rama;
+  /** Vende algo digital o un servicio: no hay despachos ni devoluciones. */
+  sinEnvio: boolean;
   dims: Dimension[];
   global: number;
   cuello: Dimension;
@@ -164,7 +168,15 @@ const INDICATIVO_POR_PAIS: Record<string, string> = {
 
 // ---------- Datos: opciones compartidas ----------
 
+const MODALIDADES: Opcion[] = [
+  { v: 'fisico', l: 'Un producto físico' },
+  { v: 'artesania', l: 'Algo hecho a mano' },
+  { v: 'digital', l: 'Un producto digital (curso, plantilla, archivo)' },
+  { v: 'servicio', l: 'Un servicio (clases, diseño, asesoría u otro oficio)' },
+];
+
 const OBSTACULOS_NUEVO: Opcion[] = [
+  { v: 'no_se_que_vender', l: 'No sé qué vender' },
   { v: 'no_se_por_donde', l: 'No sé por dónde empezar' },
   { v: 'miedo_perder', l: 'Me da miedo perder dinero' },
   { v: 'no_confio', l: 'No sé en quién confiar para aprender' },
@@ -173,7 +185,7 @@ const OBSTACULOS_NUEVO: Opcion[] = [
 ];
 
 const OBSTACULOS_OPERADOR: Opcion[] = [
-  { v: 'producto', l: 'No encuentro un producto que funcione' },
+  { v: 'producto', l: 'No encuentro algo que la gente quiera comprar' },
   { v: 'trafico_sin_ventas', l: 'Tengo tráfico pero no vendo' },
   { v: 'metricas', l: 'No entiendo mis métricas cuando pauto' },
   { v: 'sin_utilidad', l: 'Vendo, pero al final no me queda nada' },
@@ -213,7 +225,7 @@ const HERRAMIENTAS_OPERADOR: Opcion[] = [
   { v: 'proveedor', l: 'Proveedor integrado (Dropi u otro) con estados automáticos', n: 10 },
   { v: 'whatsapp', l: 'Chatbot o CRM de WhatsApp', n: 8 },
   { v: 'confirmacion', l: 'Confirmación de pedidos antes de despachar', n: 14 },
-  { v: 'finanzas', l: 'Control financiero por pedido', n: 14 },
+  { v: 'finanzas', l: 'Control financiero por venta', n: 14 },
   { v: 'ia', l: 'IA para creativos, textos o landings', n: 4 },
   { v: 'ninguna', l: 'Ninguna de las anteriores' },
 ];
@@ -237,7 +249,7 @@ const CAPITAL: Opcion[] = [
 ];
 
 // ---------- Datos: preguntas ----------
-// Las 3 primeras son comunes. La respuesta a "etapa" define la rama:
+// Las 4 primeras son comunes. La respuesta a "etapa" define la rama:
 // "nunca" / "teoria" => rama "nuevo"; el resto => rama "operador".
 
 const PREGUNTAS: Pregunta[] = [
@@ -258,12 +270,20 @@ const PREGUNTAS: Pregunta[] = [
     texto: '¿En qué punto estás hoy?',
     tipo: 'single',
     opciones: [
-      { v: 'nunca', l: 'Aún no empiezo, quiero entender el modelo' },
+      { v: 'nunca', l: 'Aún no empiezo, quiero entender cómo funciona' },
       { v: 'teoria', l: 'Sé la teoría pero no he lanzado nada' },
-      { v: 'sin_ventas', l: 'Tengo tienda y he pautado, pero casi no vendo' },
+      { v: 'sin_ventas', l: 'Ya ofrezco algo en internet, pero casi no vendo' },
       { v: 'con_ventas', l: 'Vendo, pero no me queda utilidad o no logro escalar' },
       { v: 'consolidado', l: 'Facturo de forma constante y quiero profesionalizar' },
     ],
+  },
+  {
+    id: 'modalidad',
+    texto: '¿Qué vendes o quieres vender?',
+    ayuda: 'Si es más de una cosa, elige la principal.',
+    tipo: 'single',
+    opcionesDe: (r) =>
+      ramaDe(r) === 'nuevo' ? [...MODALIDADES, { v: 'no_se', l: 'Todavía no lo sé' }] : MODALIDADES,
   },
   {
     id: 'ubicacion',
@@ -280,7 +300,7 @@ const PREGUNTAS: Pregunta[] = [
   {
     id: 'visitas',
     rama: 'operador',
-    texto: '¿Cuántas visitas recibe tu tienda al mes?',
+    texto: '¿Cuántas visitas recibe al mes tu tienda o página de venta?',
     ayuda: 'Sesiones en Shopify, Analytics o tu plataforma. Un promedio aproximado sirve.',
     tipo: 'single',
     opciones: [
@@ -297,6 +317,10 @@ const PREGUNTAS: Pregunta[] = [
     rama: 'operador',
     texto: '¿Cuántos pedidos recibes al mes, en promedio?',
     ayuda: 'Pedidos creados, antes de devoluciones.',
+    sinEnvio: {
+      texto: '¿Cuántas ventas haces al mes, en promedio?',
+      ayuda: 'Ventas cerradas, antes de cancelaciones o reembolsos.',
+    },
     tipo: 'single',
     opciones: [
       { v: 'p0', l: 'Ninguno todavía', n: 0 },
@@ -312,6 +336,7 @@ const PREGUNTAS: Pregunta[] = [
     rama: 'operador',
     texto: '¿Cuál es tu ticket promedio por pedido?',
     ayuda: 'Lo que paga el cliente en promedio, con envío incluido.',
+    sinEnvio: { texto: '¿Cuánto te paga un cliente en promedio por cada venta?', ayuda: 'El promedio de tus últimas ventas sirve.' },
     tipo: 'single',
     // n = ticket en USD
     opciones: [
@@ -358,6 +383,10 @@ const PREGUNTAS: Pregunta[] = [
     rama: 'operador',
     texto: 'De cada 10 pedidos, ¿cuántos terminan entregados y pagados?',
     ayuda: 'Si vendes contraentrega, descuenta devoluciones, rechazos y novedades.',
+    sinEnvio: {
+      texto: 'De cada 10 ventas, ¿cuántas terminas cobrando?',
+      ayuda: 'Descuenta cancelaciones, reembolsos y pagos que nunca llegan.',
+    },
     tipo: 'single',
     // n = tasa de entrega/pago
     opciones: [
@@ -374,12 +403,16 @@ const PREGUNTAS: Pregunta[] = [
     rama: 'operador',
     texto: '¿Sabes cuánto te queda limpio por cada pedido entregado?',
     ayuda: 'Después de producto, flete, pauta y devoluciones.',
+    sinEnvio: {
+      texto: '¿Sabes cuánto te queda limpio por cada venta?',
+      ayuda: 'Después de herramientas, comisiones, pauta y las horas que le pones.',
+    },
     tipo: 'single',
     opciones: [
       { v: 'semanal', l: 'Sí, lo calculo cada semana con números', n: 95 },
       { v: 'aprox', l: 'Tengo una idea aproximada', n: 50 },
       { v: 'no', l: 'No, miro la facturación y la cuenta del banco', n: 20 },
-      { v: 'negativo', l: 'Sé que hoy estoy perdiendo por pedido', n: 10 },
+      { v: 'negativo', l: 'Sé que hoy estoy perdiendo en cada venta', n: 10 },
     ],
   },
   {
@@ -388,7 +421,7 @@ const PREGUNTAS: Pregunta[] = [
     texto: '¿Qué de esto tienes funcionando hoy?',
     ayuda: 'Solo lo que está configurado y lo usas, no lo que tienes instalado y olvidado.',
     tipo: 'multi',
-    opciones: HERRAMIENTAS_OPERADOR,
+    opcionesDe: (r) => herramientasOperador(r),
   },
   {
     id: 'habilidades',
@@ -402,6 +435,7 @@ const PREGUNTAS: Pregunta[] = [
     id: 'testeo',
     rama: 'operador',
     texto: '¿Cuántos creativos nuevos lanzas por semana?',
+    ayuda: 'Anuncios, videos o publicaciones para vender.',
     tipo: 'single',
     opciones: [
       { v: 'c0', l: 'Ninguno, uso los mismos', n: 10 },
@@ -544,6 +578,17 @@ function ramaDe(r: Respuestas): Rama | null {
   return typeof etapa === 'string' ? 'operador' : null;
 }
 
+function vendeSinEnvio(r: Respuestas): boolean {
+  return r.modalidad === 'digital' || r.modalidad === 'servicio';
+}
+
+// Un servicio o un archivo no tiene proveedor que despache ni pedidos por
+// confirmar, y una artesanía no tiene proveedor: esas piezas no cuentan.
+function herramientasOperador(r: Respuestas): Opcion[] {
+  const noAplican = vendeSinEnvio(r) ? ['proveedor', 'confirmacion'] : r.modalidad === 'artesania' ? ['proveedor'] : [];
+  return HERRAMIENTAS_OPERADOR.filter((h) => !noAplican.includes(h.v));
+}
+
 function preguntasVisibles(r: Respuestas): Pregunta[] {
   const rama = ramaDe(r);
   return PREGUNTAS.filter((p) => !p.rama || p.rama === rama);
@@ -645,6 +690,7 @@ const OBSTACULO_A_DIMENSION: Record<string, string> = {
   rentabilidad: 'rentabilidad',
   escalar_trafico: 'eficiencia',
   sistemas: 'medicion',
+  no_se_que_vender: 'experiencia',
   no_se_por_donde: 'capacidades',
   miedo_perder: 'capital',
   no_confio: 'experiencia',
@@ -663,7 +709,7 @@ interface ResultadoRama {
 const FALTANTE_TEXTO: Record<string, string> = {
   pixel_capi: 'Píxel con API de Conversiones: sin esto la plataforma no sabe a quién mostrar tus anuncios.',
   confirmacion: 'Confirmación antes de despachar: la forma más barata de subir tu tasa de entrega.',
-  finanzas: 'Control financiero por pedido: el único número que dice si de verdad ganas.',
+  finanzas: 'Control financiero por venta: el único número que dice si de verdad ganas.',
   utms: 'UTMs en cada anuncio: te dicen qué creativo vende, no solo cuál recibe clics.',
   analytics: 'Analítica semanal: sin ella no sabes si tu problema es tráfico o conversión.',
   proveedor: 'Proveedor integrado: menos errores manuales y novedades a tiempo.',
@@ -679,6 +725,9 @@ function evaluarOperador(r: Respuestas): ResultadoRama {
   const entrega = opcionElegida('entrega', r)?.n;
   const canales = lista('canales', r);
   const herramientas = lista('herramientas', r).filter((h) => h !== 'ninguna');
+  const sinEnvio = vendeSinEnvio(r);
+  const unidades = sinEnvio ? 'ventas' : 'pedidos';
+  const unidad = sinEnvio ? 'venta' : 'pedido';
   const u = CONFIG.umbrales;
   const dims: Dimension[] = [];
   const metricas: Metrica[] = [];
@@ -714,7 +763,7 @@ function evaluarOperador(r: Respuestas): ResultadoRama {
       id: 'conversion',
       label: 'Tasa de conversión',
       valor: pct(tasaConversion),
-      detalle: `${num(pedidos)} pedidos sobre ≈ ${num(visitas ?? 0)} visitas`,
+      detalle: `${num(pedidos)} ${unidades} sobre ≈ ${num(visitas ?? 0)} visitas`,
       estado: tasaConversion >= u.conversion.bueno ? 'bueno' : tasaConversion >= u.conversion.atencion ? 'atencion' : 'critico',
     });
   }
@@ -725,15 +774,15 @@ function evaluarOperador(r: Respuestas): ResultadoRama {
   const tasaEntrega = entrega ?? 0.7;
   if (pauta > 0 && pedidos === 0) {
     scoreEficiencia = 5;
-    notaEficiencia = 'Inviertes en pauta y aún no hay pedidos';
+    notaEficiencia = `Inviertes en pauta y aún no hay ${unidades}`;
   } else if (pauta > 0) {
     const cpa = pauta / pedidos;
     const cpaSobreTicket = cpa / ticket;
     scoreEficiencia = cpaSobreTicket < 0.15 ? 95 : cpaSobreTicket < 0.25 ? 80 : cpaSobreTicket < 0.35 ? 60 : cpaSobreTicket < 0.5 ? 40 : 15;
-    notaEficiencia = `≈ ${usd(cpa)} de pauta por pedido (${pct(cpaSobreTicket)} del ticket)`;
+    notaEficiencia = `≈ ${usd(cpa)} de pauta por ${unidad} (${pct(cpaSobreTicket)} del ticket)`;
     metricas.push({
       id: 'cpa',
-      label: 'Costo de pauta por pedido',
+      label: `Costo de pauta por ${unidad}`,
       valor: usd(cpa),
       detalle: `${pct(cpaSobreTicket)} de tu ticket · ≈ ${cop(cpa)}`,
       estado: cpaSobreTicket <= u.cpaSobreTicket.bueno ? 'bueno' : cpaSobreTicket <= u.cpaSobreTicket.atencion ? 'atencion' : 'critico',
@@ -741,12 +790,12 @@ function evaluarOperador(r: Respuestas): ResultadoRama {
     const roas = (pedidos * tasaEntrega * ticket) / pauta;
     metricas.push({
       id: 'roas',
-      label: 'Retorno sobre pauta (entregado)',
+      label: sinEnvio ? 'Retorno sobre pauta (cobrado)' : 'Retorno sobre pauta (entregado)',
       valor: `${fmtDecimal.format(roas)}x`,
       detalle:
         entrega === undefined
-          ? 'Estimado con 70% de entrega'
-          : `Por cada dólar en pauta vuelven ${fmtDecimal.format(roas)} en ventas entregadas`,
+          ? `Estimado con 70% ${sinEnvio ? 'de cobro' : 'de entrega'}`
+          : `Por cada dólar en pauta vuelven ${fmtDecimal.format(roas)} en ventas ${sinEnvio ? 'cobradas' : 'entregadas'}`,
       estado: roas >= u.roas.bueno ? 'bueno' : roas >= u.roas.atencion ? 'atencion' : 'critico',
     });
   }
@@ -759,26 +808,28 @@ function evaluarOperador(r: Respuestas): ResultadoRama {
   dims.push({
     id: 'rentabilidad',
     score: clamp(scoreEntrega * 0.5 + scoreMargen * 0.5),
-    nota: `${entrega === undefined ? 'Entrega sin medir' : `≈ ${Math.round(entrega * 100)}% de los pedidos se pagan`} · ${
+    nota: `${entrega === undefined ? (sinEnvio ? 'Cobro sin medir' : 'Entrega sin medir') : `≈ ${Math.round(entrega * 100)}% de ${sinEnvio ? 'las ventas' : 'los pedidos'} se pagan`} · ${
       opcionElegida('margen', r)?.l.toLowerCase() ?? ''
     }`,
   });
   if (entrega !== undefined && pedidos > 0) {
     metricas.push({
       id: 'entrega',
-      label: 'Pedidos que se vuelven plata',
+      label: sinEnvio ? 'Ventas que se vuelven plata' : 'Pedidos que se vuelven plata',
       valor: pct(entrega),
-      detalle: `≈ ${num(Math.round(pedidos * entrega))} de ${num(pedidos)} pedidos al mes`,
+      detalle: `≈ ${num(Math.round(pedidos * entrega))} de ${num(pedidos)} ${unidades} al mes`,
       estado: entrega >= u.entrega.bueno ? 'bueno' : entrega >= u.entrega.atencion ? 'atencion' : 'critico',
     });
   }
 
   // Medición y herramientas
-  const puntosHerramientas = HERRAMIENTAS_OPERADOR.reduce((acc, h) => acc + (herramientas.includes(h.v) ? h.n ?? 0 : 0), 0);
+  const disponibles = herramientasOperador(r);
+  const puntosPosibles = disponibles.reduce((acc, h) => acc + (h.n ?? 0), 0);
+  const puntosHerramientas = disponibles.reduce((acc, h) => acc + (herramientas.includes(h.v) ? h.n ?? 0 : 0), 0);
   dims.push({
     id: 'medicion',
-    score: clamp(puntosHerramientas),
-    nota: `${herramientas.length} de ${HERRAMIENTAS_OPERADOR.length - 1} piezas del sistema funcionando`,
+    score: clamp((puntosHerramientas / puntosPosibles) * 100),
+    nota: `${herramientas.length} de ${disponibles.length - 1} piezas del sistema funcionando`,
   });
 
   // Capacidades
@@ -801,12 +852,12 @@ function evaluarOperador(r: Respuestas): ResultadoRama {
       id: 'facturacion',
       label: 'Facturación mensual estimada',
       valor: usd(facturacion),
-      detalle: `≈ ${cop(facturacion)} · entregado ≈ ${usd(facturacion * tasaEntrega)}`,
+      detalle: `≈ ${cop(facturacion)} · ${sinEnvio ? 'cobrado' : 'entregado'} ≈ ${usd(facturacion * tasaEntrega)}`,
     });
   }
 
   // Las 3 piezas faltantes de mayor peso
-  const faltantes = [...HERRAMIENTAS_OPERADOR]
+  const faltantes = [...disponibles]
     .filter((h) => h.n && !herramientas.includes(h.v) && FALTANTE_TEXTO[h.v])
     .sort((a, b) => (b.n ?? 0) - (a.n ?? 0))
     .slice(0, 3)
@@ -910,6 +961,7 @@ function diagnosticar(r: Respuestas): Diagnostico {
 
   return {
     rama,
+    sinEnvio: vendeSinEnvio(r),
     dims,
     global,
     cuello,
@@ -927,6 +979,8 @@ function diagnosticar(r: Respuestas): Diagnostico {
 // Mensajes intermedios ("insights") que aparecen tras ciertas preguntas.
 function insightTras(id: string, r: Respuestas): string[] | null {
   const rama = ramaDe(r);
+  const sinEnvio = vendeSinEnvio(r);
+  const unidades = sinEnvio ? 'ventas' : 'pedidos';
   if (id === 'etapa') {
     return rama === 'operador'
       ? ['Ahora vienen tus números.', 'Aproximados está bien. Inventados no sirven.']
@@ -939,10 +993,10 @@ function insightTras(id: string, r: Respuestas): string[] | null {
       return ['No medir tus visitas ya es un diagnóstico.', 'Sin ese número no sabes si tu problema es tráfico o conversión.'];
     }
     if (pedidos === 0) {
-      return ['Visitas sin pedidos es una señal clara.', 'Casi nunca es solo el producto: suele ser oferta, creativo o página.'];
+      return [`Visitas sin ${unidades} es una señal clara.`, 'Casi nunca es solo lo que vendes: suele ser oferta, creativo o página.'];
     }
     return [
-      `Con ≈ ${num(visitas)} visitas y ${num(pedidos)} pedidos, tu tienda convierte cerca del ${pct(pedidos / visitas)}.`,
+      `Con ≈ ${num(visitas)} visitas y ${num(pedidos)} ${unidades}, tu página convierte cerca del ${pct(pedidos / visitas)}.`,
       'Guarda ese número. Lo vamos a cruzar con todo lo demás.',
     ];
   }
@@ -952,7 +1006,7 @@ function insightTras(id: string, r: Respuestas): string[] | null {
     const ticket = opcionElegida('ticket', r)?.n ?? 22;
     return pauta > 0 && pedidos > 0
       ? [
-          `Estás pagando cerca de ${usd(pauta / pedidos)} de pauta por cada pedido.`,
+          `Estás pagando cerca de ${usd(pauta / pedidos)} de pauta por cada ${sinEnvio ? 'venta' : 'pedido'}.`,
           `Con tu ticket, eso es el ${pct(pauta / pedidos / ticket)} de lo que cobras.`,
         ]
       : null;
@@ -960,7 +1014,10 @@ function insightTras(id: string, r: Respuestas): string[] | null {
   if (id === 'entrega' && rama === 'operador') {
     const entrega = opcionElegida('entrega', r)?.n;
     return entrega !== undefined && entrega < 0.8
-      ? [`De cada 100 pedidos, solo ${Math.round(entrega * 100)} se vuelven plata.`, 'Los otros te cuestan flete de ida y de vuelta.']
+      ? [
+          `De cada 100 ${unidades}, solo ${Math.round(entrega * 100)} se vuelven plata.`,
+          sinEnvio ? 'Las otras te costaron tiempo o pauta y no te pagaron.' : 'Los otros te cuestan flete de ida y de vuelta.',
+        ]
       : null;
   }
   if (id === 'habilidades') {
@@ -975,22 +1032,22 @@ const DIMENSIONES_OPERADOR: Record<string, InfoDimension> = {
   trafico: {
     nombre: 'Tráfico',
     mide: 'Volumen de visitas y variedad de fuentes',
-    perfil: 'La tienda sin audiencia',
-    perfilLinea: 'Tu tienda existe, pero casi nadie la ve. Antes de tocar nada más, necesitas volumen.',
-    idea: 'Con pocas visitas no hay datos para decidir. Antes de cambiar la tienda o el producto necesitas suficiente volumen para que los números signifiquen algo.',
-    noHacer: 'No cambies la tienda ni el producto por lo que pasó con 200 visitas. Eso es ruido, no información.',
+    perfil: 'La oferta sin audiencia',
+    perfilLinea: 'Tu oferta existe, pero casi nadie la ve. Antes de tocar nada más, necesitas volumen.',
+    idea: 'Con pocas visitas no hay datos para decidir. Antes de cambiar la página o lo que vendes necesitas suficiente volumen para que los números signifiquen algo.',
+    noHacer: 'No cambies la página ni la oferta por lo que pasó con 200 visitas. Eso es ruido, no información.',
     acciones: [
       'Fija un presupuesto diario por 7 días y no lo toques. La meta es llegar a 1.000 visitas medibles.',
-      'Lanza de 3 a 5 creativos distintos para el mismo producto y deja que la plataforma elija.',
+      'Lanza de 3 a 5 creativos distintos para la misma oferta y deja que la plataforma elija.',
       'Suma una segunda fuente de tráfico, como TikTok u orgánico, para no depender de una sola cuenta.',
     ],
   },
   conversion: {
     nombre: 'Conversión',
-    mide: 'Qué porcentaje de visitas termina en pedido',
+    mide: 'Qué porcentaje de visitas termina en venta',
     perfil: 'La vitrina que no convierte',
-    perfilLinea: 'El tráfico llega. Lo que falla es lo que pasa entre el clic y el pedido.',
-    idea: 'Casi nunca es solo el producto. Suele ser la oferta, una promesa del anuncio que la página no cumple, o una landing lenta o confusa en el celular.',
+    perfilLinea: 'El tráfico llega. Lo que falla es lo que pasa entre el clic y la compra.',
+    idea: 'Casi nunca es solo lo que vendes. Suele ser la oferta, una promesa del anuncio que la página no cumple, o una landing lenta o confusa en el celular.',
     noHacer: 'No subas presupuesto esperando que se arregle. Más tráfico a una página que no convierte solo acelera la pérdida.',
     acciones: [
       'Abre tu landing en el celular con datos móviles. Si tarda más de 3 segundos en cargar, eso va primero.',
@@ -1000,7 +1057,7 @@ const DIMENSIONES_OPERADOR: Record<string, InfoDimension> = {
   },
   eficiencia: {
     nombre: 'Eficiencia de pauta',
-    mide: 'Cuánto pagas en anuncios por cada pedido',
+    mide: 'Cuánto pagas en anuncios por cada venta',
     perfil: 'El que compra ventas caras',
     perfilLinea: 'Vendes, pero la pauta se está comiendo el margen antes de que llegue a tu bolsillo.',
     idea: 'Cuando la pauta se come una parte grande del ticket, el negocio no aguanta devoluciones, fletes ni costo de producto. Vender más así es perder más.',
@@ -1046,7 +1103,7 @@ const DIMENSIONES_OPERADOR: Record<string, InfoDimension> = {
     noHacer: 'No intentes aprender las cinco cosas a la vez. Elige la más débil que más mueve tu número principal.',
     acciones: [
       'Dedica 30 minutos diarios esta semana a tu habilidad más baja, con un solo recurso y no con diez.',
-      'Si son creativos: graba 5 ganchos distintos del mismo producto con el celular y pruébalos.',
+      'Si son creativos: graba 5 ganchos distintos de la misma oferta con el celular y pruébalos.',
       'Si son métricas: cada lunes anota CTR, CPC, CPA y ROAS de la semana y escribe una decisión por número.',
     ],
   },
@@ -1071,12 +1128,12 @@ const DIMENSIONES_NUEVO: Record<string, InfoDimension> = {
     mide: 'Creativos, textos, campañas, métricas y landings',
     perfil: 'El que empieza desde cero técnico',
     perfilLinea: 'Tienes la intención. Lo que falta son las habilidades básicas del modelo, y eso se entrena.',
-    idea: 'Hoy no dominas las habilidades con las que se opera una tienda: crear anuncios, escribir ofertas y leer métricas. Es normal al empezar, y define por dónde arrancar.',
-    noHacer: 'No abras tienda ni pagues pauta todavía. Primero una habilidad, después la siguiente.',
+    idea: 'Hoy no dominas las habilidades con las que se vende en internet: crear anuncios, escribir ofertas y leer métricas. Es normal al empezar, y define por dónde arrancar.',
+    noHacer: 'No montes una tienda ni pagues pauta todavía. Primero una habilidad, después la siguiente.',
     acciones: [
       'Aprende qué significan CTR, CPC, CPA y ROAS con un ejemplo real de números.',
-      'Graba 3 videos cortos de un producto que tengas en casa, como si lo estuvieras vendiendo.',
-      'Escribe 5 titulares distintos para ese producto y pregunta a 3 personas cuál les haría comprar.',
+      'Graba 3 videos cortos de algo que tengas en casa o de algo que sepas hacer, como si lo estuvieras vendiendo.',
+      'Escribe 5 titulares distintos para eso y pregunta a 3 personas cuál les haría comprar.',
     ],
   },
   herramientas: {
@@ -1088,8 +1145,8 @@ const DIMENSIONES_NUEVO: Record<string, InfoDimension> = {
     noHacer: 'No pagues suscripciones antes de saber qué necesitas de verdad.',
     acciones: [
       'Crea tu portafolio comercial en Meta y recorre el administrador de anuncios sin lanzar nada.',
-      'Abre una prueba gratis de Shopify y arma una página de producto de práctica.',
-      'Edita en Canva o CapCut un video de 15 segundos para ese producto.',
+      'Arma una página de venta de práctica con una herramienta que tenga versión gratis o de prueba.',
+      'Edita en Canva o CapCut un video de 15 segundos para esa página.',
     ],
   },
   experiencia: {
@@ -1097,12 +1154,12 @@ const DIMENSIONES_NUEVO: Record<string, InfoDimension> = {
     mide: 'Si ya le has vendido algo a alguien',
     perfil: 'El que nunca ha vendido',
     perfilLinea: 'La técnica se aprende. Lo que más pesa al inicio es entender por qué alguien compra.',
-    idea: 'Vender es entender objeciones, confianza y urgencia. Sin haber vivido una venta, es fácil elegir productos que te gustan a ti y no a tu cliente.',
-    noHacer: 'No asumas que un producto se vende solo porque te parece bueno.',
+    idea: 'Vender es entender objeciones, confianza y urgencia. Sin haber vivido una venta, es fácil elegir algo que te gusta a ti y no a tu cliente.',
+    noHacer: 'No asumas que algo se vende solo porque te parece bueno.',
     acciones: [
-      'Vende algo esta semana a alguien conocido, aunque sea usado, y anota qué preguntas te hace.',
-      'Lee 50 comentarios en anuncios de productos parecidos y anota las objeciones que se repiten.',
-      'Escribe en una frase qué problema resuelve el producto y para quién exactamente.',
+      'Vende algo esta semana a alguien conocido, aunque sea usado o una hora de tu trabajo, y anota qué preguntas te hace.',
+      'Lee 50 comentarios en anuncios de ofertas parecidas y anota las objeciones que se repiten.',
+      'Escribe en una frase qué problema resuelve lo que vendes y para quién exactamente.',
     ],
   },
   tiempo: {
@@ -1123,7 +1180,7 @@ const DIMENSIONES_NUEVO: Record<string, InfoDimension> = {
     mide: 'Lo que puedes invertir sin endeudarte',
     perfil: 'El que tiene ganas pero no caja',
     perfilLinea: 'Tienes con qué empezar a aprender, todavía no con qué testear en serio.',
-    idea: 'Testear productos con pauta cuesta, y entrar sin ese colchón es la forma más rápida de frustrarse y quemar lo poco que hay.',
+    idea: 'Hacer pruebas con pauta cuesta, y entrar sin ese colchón es la forma más rápida de frustrarse y quemar lo poco que hay.',
     noHacer: 'No pidas prestado ni uses la tarjeta de crédito para arrancar. Nunca es el camino.',
     acciones: [
       'Calcula cuánto puedes apartar cada mes sin tocar tus gastos básicos.',
@@ -1136,17 +1193,69 @@ const DIMENSIONES_NUEVO: Record<string, InfoDimension> = {
     mide: 'Qué tan realista es tu plazo frente a tus recursos',
     perfil: 'El que tiene afán',
     perfilLinea: 'Tu plazo no cuadra con tus recursos, y el afán es el que más dinero quema.',
-    idea: 'Esperar ingresos en pocas semanas con poco capital o poco tiempo empuja a malas decisiones: productos virales sin validar, presupuestos que no aguantan y abandono temprano.',
-    noHacer: 'No persigas productos "virales" para recuperar rápido lo invertido.',
+    idea: 'Esperar ingresos en pocas semanas con poco capital o poco tiempo empuja a malas decisiones: ideas virales sin validar, presupuestos que no aguantan y abandono temprano.',
+    noHacer: 'No persigas lo que está "viral" para recuperar rápido lo invertido.',
     acciones: [
-      'Cambia tu meta: primer pedido en 60 días, no ingresos en 30.',
+      'Cambia tu meta: primera venta en 60 días, no ingresos en 30.',
       'Define un presupuesto de aprendizaje que puedas perder sin que te duela.',
       'Escribe qué harás si en 3 meses aún no hay utilidad. Tener ese plan te quita presión.',
     ],
   },
 };
 
-function infoDimension(rama: Rama, id: string): InfoDimension {
+// Ajustes para quien vende algo digital o un servicio: sin despachos,
+// proveedor ni transportadora.
+const DIMENSIONES_SIN_ENVIO: Record<string, Partial<InfoDimension>> = {
+  conversion: {
+    acciones: [
+      'Abre tu página en el celular con datos móviles. Si tarda más de 3 segundos en cargar, eso va primero.',
+      'Haz que el titular de la página repita la promesa exacta del anuncio o la publicación que más clics trae.',
+      'Prueba dos o tres opciones de tu oferta, con lo que incluye cada una visible justo encima del botón.',
+    ],
+  },
+  eficiencia: {
+    idea: 'Cuando la pauta se come una parte grande de lo que cobras, no queda con qué pagar tus horas, tus herramientas ni las cancelaciones. Vender más así es perder más.',
+    acciones: [
+      'Calcula tu CPA máximo: precio de venta menos herramientas, comisiones y el valor de tus horas. Ese es tu techo.',
+      'Apaga los anuncios que gasten el equivalente a 2 CPA máximos sin traer una venta.',
+      'Concentra el presupuesto en los 2 o 3 creativos que ya vendieron en vez de repartirlo en muchos.',
+    ],
+  },
+  rentabilidad: {
+    nombre: 'Rentabilidad y cobro',
+    mide: 'Ventas que se vuelven plata y utilidad real por venta',
+    perfilLinea: 'Hay movimiento, pero entre cancelaciones, horas que no cobras y costos que no ves, la utilidad se evapora.',
+    idea: 'Facturar y ganar son dos negocios distintos. Si no controlas lo que cobras y las horas que le pones a cada venta, puedes estar trabajando gratis sin darte cuenta.',
+    noHacer: 'No escales nada hasta tener el número neto real por venta, con tus horas incluidas.',
+    acciones: [
+      'Arma una hoja con cada venta: precio, herramientas, comisiones, pauta asignada, horas y estado del pago.',
+      'Pide el pago completo o un anticipo antes de entregar o de reservar tu tiempo.',
+      'Revisa qué tipo de cliente u oferta te deja más por hora y dedícale ahí tu próxima semana.',
+    ],
+  },
+  medicion: {
+    idea: 'Sin píxel bien configurado, UTMs y control por venta, la plataforma no sabe a quién mostrar tus anuncios y tú decides por intuición.',
+    acciones: [
+      'Verifica que el píxel reciba tus ventas o contactos también por API de Conversiones y que los eventos no se dupliquen.',
+      'Pon UTMs en todos tus anuncios para saber qué creativo trae ventas, no solo clics.',
+      'Lleva en una sola lista cada contacto: de dónde llegó, qué pidió y si pagó.',
+    ],
+  },
+  operacion: {
+    acciones: [
+      'Fija un ritmo mínimo de 4 creativos nuevos por semana, todas las semanas.',
+      'Escribe en una página cómo atiendes a un cliente, del primer mensaje a la entrega, para poder delegarlo.',
+      'Delega primero lo repetitivo, como agendar y responder preguntas frecuentes, y quédate con creativos y decisiones.',
+    ],
+  },
+};
+
+function infoDimension(rama: Rama, id: string, sinEnvio: boolean): InfoDimension {
+  const base = infoBase(rama, id);
+  return rama === 'operador' && sinEnvio ? { ...base, ...DIMENSIONES_SIN_ENVIO[id] } : base;
+}
+
+function infoBase(rama: Rama, id: string): InfoDimension {
   return (rama === 'operador' ? DIMENSIONES_OPERADOR : DIMENSIONES_NUEVO)[id] ?? DIMENSIONES_OPERADOR[id] ?? DIMENSIONES_NUEVO[id];
 }
 
@@ -1159,10 +1268,10 @@ function nivelGlobal(score: number): { label: string; linea: string } {
 
 const RUTA: [string, string][] = [
   ['Mentalidad y finanzas', 'Ordenar la cabeza y el dinero antes de mover un peso.'],
-  ['Producto', 'Encontrar y validar un producto con método, no por intuición.'],
-  ['Tienda y creativos', 'Montar la página y los anuncios que venden.'],
+  ['Qué vender', 'Elegir y validar tu producto o servicio con método, no por intuición.'],
+  ['Página y creativos', 'Montar el lugar donde te compran y los anuncios que venden.'],
   ['Tráfico y métricas', 'Pautar, leer los números y corregir cada semana.'],
-  ['Rentabilidad y escala', 'Logística, utilidad neta y llevar lo que funciona a más presupuesto.'],
+  ['Rentabilidad y escala', 'Entrega, utilidad neta y llevar lo que funciona a más presupuesto.'],
 ];
 
 interface Cta {
@@ -1175,7 +1284,7 @@ interface Cta {
 }
 
 function siguientePaso(d: Diagnostico): Cta {
-  const info = infoDimension(d.rama, d.cuello.id);
+  const info = infoDimension(d.rama, d.cuello.id, d.sinEnvio);
   const links = CONFIG.links;
   switch (d.tier) {
     case 'ESCALA':
@@ -1442,7 +1551,12 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
   function responder(p: Pregunta, valor: string) {
     const nuevas: Respuestas = { ...respuestas, [p.id]: valor };
     // Si cambia la etapa, el obstáculo previo puede no existir en la nueva rama.
-    if (p.id === 'etapa' && respuestas.etapa !== valor) delete nuevas.obstaculo;
+    if (p.id === 'etapa' && respuestas.etapa !== valor) {
+      delete nuevas.obstaculo;
+      if (nuevas.modalidad === 'no_se') delete nuevas.modalidad;
+    }
+    // Las herramientas que aplican dependen de lo que se vende.
+    if (p.id === 'modalidad' && respuestas.modalidad !== valor) delete nuevas.herramientas;
     if (p.tipo === 'pais') {
       if (valor === 'colombia') {
         nuevas.pais = 'Colombia';
@@ -1509,15 +1623,15 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
         <div className="space-y-8">
           <span className="eyebrow">{CONFIG.marca}</span>
           <h1 className="text-4xl md:text-5xl font-extrabold leading-[1.05]">
-            Descubre qué está frenando <span className="glow">tu tienda</span>, con tus propios números.
+            Descubre qué está frenando <span className="glow">tus ventas</span>, con tus propios números.
           </h1>
           <p className="text-lg text-ice max-w-xl">
-            Respondes sobre tus visitas, ventas, pauta, entregas, herramientas y habilidades. El diagnóstico calcula tu
-            conversión, tu costo por pedido y tu retorno, y te dice dónde está tu cuello de botella real.
+            Respondes según lo que vendes o quieres vender: un producto, una artesanía, algo digital o un servicio. Si ya
+            vendes, el diagnóstico calcula tu conversión, tu costo por venta y tu retorno, y te dice dónde está tu cuello de botella real.
           </p>
           <div className="grid sm:grid-cols-3 gap-3">
             {[
-              ['12 a 16 preguntas', 'según tu etapa'],
+              ['13 a 17 preguntas', 'según tu etapa'],
               ['4 minutos', 'con números aproximados'],
               ['Plan de 14 días', 'para tu punto más débil'],
             ].map(([titulo, sub]) => (
@@ -1542,7 +1656,7 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
           </div>
           <p className="text-xs text-muted border-t border-star-light/10 pt-6">
             Construido por Samuel González con más de 15 años en Meta, Google, TikTok y Microsoft Ads y una maestría en
-            Data Science. Sin promesas de cifras: si no es tu momento, el resultado te lo dice.
+            Tecnologías de la Información para la Analítica de Datos. Sin promesas de cifras: si no es tu momento, el resultado te lo dice.
           </p>
         </div>
       </Pantalla>
@@ -1573,6 +1687,9 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
     }
 
     const opciones = opcionesDe(pregunta, respuestas);
+    const variante = vendeSinEnvio(respuestas) ? pregunta.sinEnvio : undefined;
+    const texto = variante?.texto ?? pregunta.texto;
+    const ayuda = variante?.ayuda ?? pregunta.ayuda;
     const valor = respuestas[pregunta.id];
     const total = visibles.length;
     const pideSelector = pregunta.tipo === 'pais' && (valor === 'latam' || valor === 'fuera');
@@ -1597,8 +1714,8 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
         </div>
 
         <div key={pregunta.id} className="mt-8 animate-[fadein_.4s_ease-out_both]">
-          <h2 className="text-2xl md:text-3xl font-extrabold leading-tight text-balance">{pregunta.texto}</h2>
-          {pregunta.ayuda && <p className="mt-2 text-muted">{pregunta.ayuda}</p>}
+          <h2 className="text-2xl md:text-3xl font-extrabold leading-tight text-balance">{texto}</h2>
+          {ayuda && <p className="mt-2 text-muted">{ayuda}</p>}
 
           <div className="mt-7 space-y-2.5">
             {(pregunta.tipo === 'single' || pregunta.tipo === 'pais') &&
@@ -1791,7 +1908,7 @@ function Captura({
     setEnviando(true);
 
     const d = diagnosticar(respuestas);
-    const info = infoDimension(d.rama, d.cuello.id);
+    const info = infoDimension(d.rama, d.cuello.id, d.sinEnvio);
     const base = {
       nombre: nombre.trim(),
       whatsapp: `${indicativo}${digitos}`,
@@ -1809,7 +1926,7 @@ function Captura({
       `Nombre: ${base.nombre} | WhatsApp: ${base.whatsapp} | País: ${pais}`,
       `Rama: ${d.rama} | Puntaje: ${d.global}/100 | Nivel: ${d.tier}`,
       `Cuello de botella: ${info.nombre} (${d.cuello.score})`,
-      `Dimensiones: ${d.dims.map((x) => `${infoDimension(d.rama, x.id).nombre} ${x.score}`).join(' · ')}`,
+      `Dimensiones: ${d.dims.map((x) => `${infoDimension(d.rama, x.id, d.sinEnvio).nombre} ${x.score}`).join(' · ')}`,
       d.metricas.length ? `Métricas: ${d.metricas.map((m) => `${m.label}: ${m.valor}`).join(' · ')}` : '',
       `Obstáculo declarado: ${opcionElegida('obstaculo', respuestas)?.l ?? 'n/a'}`,
       '',
@@ -1980,11 +2097,11 @@ function Resultado({
   nombre: string;
   onReset: () => void;
 }) {
-  const info = infoDimension(d.rama, d.cuello.id);
-  const infoSegundo = infoDimension(d.rama, d.segundo.id);
+  const info = infoDimension(d.rama, d.cuello.id, d.sinEnvio);
+  const infoSegundo = infoDimension(d.rama, d.segundo.id, d.sinEnvio);
   const nivel = nivelGlobal(d.global);
   const cta = siguientePaso(d);
-  const infoDeclarada = d.declarado ? infoDimension(d.rama, d.declarado) : null;
+  const infoDeclarada = d.declarado ? infoDimension(d.rama, d.declarado, d.sinEnvio) : null;
   const obstaculoTexto = opcionElegida('obstaculo', respuestas)?.l;
 
   useEffect(() => {
@@ -2039,7 +2156,7 @@ function Resultado({
           <Etiqueta>Tu mapa por dimensión</Etiqueta>
           <ul className="rounded-2xl border border-star-light/15 bg-space-800/60 divide-y divide-star-light/10">
             {d.dims.map((dim) => {
-              const di = infoDimension(d.rama, dim.id);
+              const di = infoDimension(d.rama, dim.id, d.sinEnvio);
               const esCuello = dim.id === d.cuello.id;
               return (
                 <li key={dim.id} className="p-4 sm:p-5" title={`${di.nombre}: ${dim.score} de 100`}>

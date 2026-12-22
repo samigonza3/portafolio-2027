@@ -21,7 +21,7 @@ export default function NotFound() {
             Leer el blog
           </Link>
           <Link to="/diagnostico" className="btn-ghost">
-            Diagnóstico para Dropshippers
+            Diagnóstico para Vender en Internet
           </Link>
         </div>
       </div>

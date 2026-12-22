@@ -24,7 +24,7 @@ export default function Gracias() {
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Link to="/diagnostico" className="btn-star">
-            Diagnóstico para Dropshippers <ArrowRight className="w-4 h-4" />
+            Diagnóstico para Vender en Internet <ArrowRight className="w-4 h-4" />
           </Link>
           <Link to="/blog" className="btn-ghost">
             Leer el blog

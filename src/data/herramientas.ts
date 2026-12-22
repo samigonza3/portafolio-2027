@@ -17,8 +17,8 @@ export const herramientas: Herramienta[] = [
     to: '/herramientas/foundational-docs',
   },
   {
-    nombre: 'Diagnóstico para Dropshippers',
-    descripcion: 'Diagnóstico de tu tienda de dropshipping.',
+    nombre: 'Diagnóstico para Vender en Internet',
+    descripcion: 'Descubre qué frena tus ventas, vendas un producto o un servicio.',
     to: '/diagnostico',
   },
   {

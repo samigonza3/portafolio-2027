@@ -46,8 +46,8 @@ export function PoliticaPrivacidad() {
       <h2>2. Datos que se recolectan</h2>
       <p>
         Formulario de contacto: nombre, correo electrónico y el mensaje que escribas. Formularios de
-        la Mentoría de Dropshipping: nombre, correo, país, número de WhatsApp y horario elegido para
-        la llamada. Diagnóstico para Dropshippers: nombre, correo, WhatsApp, las respuestas y
+        la mentoría privada: nombre, correo, país, número de WhatsApp y horario elegido para
+        la llamada. Diagnóstico para Vender en Internet: nombre, correo, WhatsApp, las respuestas y
         métricas de tu tienda que ingreses, y los parámetros de campaña (UTM) con los que llegaste.
         Navegación: datos técnicos y de uso recogidos por Google Analytics mediante cookies, solo si
         las aceptas.
@@ -131,7 +131,7 @@ export function TerminosCondiciones() {
       <h2>2. Contenido informativo</h2>
       <p>
         Los artículos del blog, los casos y las herramientas gratuitas (Documentos Fundacionales,
-        Diagnóstico para Dropshippers, checklists) tienen un fin educativo e informativo. No
+        Diagnóstico para Vender en Internet, checklists) tienen un fin educativo e informativo. No
         constituyen asesoría financiera, legal ni tributaria, y los resultados que se mencionan no son
         una promesa de que obtendrás los mismos: dependen de tu producto, tu inversión, tu mercado y tu
         ejecución.

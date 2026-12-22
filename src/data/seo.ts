@@ -14,7 +14,7 @@ import { MENTORIA, BLUEPRINT, GRUPO_NOMBRE } from './oferta';
 export const SITE_URL = 'https://samuelgonzalez.org';
 export const SITE_NAME = 'Samuel González';
 export const DEFAULT_DESCRIPTION =
-  'Samuel González, Paid Media & Data Analyst en Cali, Colombia. Google Ads, Meta Ads, TikTok Ads, analítica de datos, desarrollo web y mentoría de dropshipping.';
+  'Samuel González, Paid Media & Data Analyst en Cali, Colombia. Google Ads, Meta Ads, TikTok Ads, analítica de datos, desarrollo web y mentoría para vender en internet.';
 
 export type PageKind = 'home' | 'blog' | 'landing' | 'tool' | 'hub' | 'legal' | 'utility';
 
@@ -47,7 +47,7 @@ export const PAGES: PageSeo[] = [
     kind: 'home',
     title: 'Samuel González | Marketing Digital, Data y Desarrollo Web',
     description:
-      'Samuel González, Paid Media & Data Analyst en Cali, Colombia. +15 años en Google Ads, Meta Ads y TikTok Ads, analítica de datos, desarrollo web y mentoría de dropshipping.',
+      'Samuel González, Paid Media & Data Analyst en Cali, Colombia. +15 años en Google Ads, Meta Ads y TikTok Ads, analítica de datos, desarrollo web y mentoría para vender en internet.',
     h1: 'Samuel González: Data, Marketing y Código',
     lastmod: '2026-11-22',
     priority: '1.0',
@@ -65,9 +65,9 @@ export const PAGES: PageSeo[] = [
 <h2>Empieza por aquí</h2>
 <ul>
 <li><a href="/vender-en-internet">Vender en internet: grupo gratis, Blueprint y mentoría 1 a 1</a></li>
-<li><a href="/empieza-aqui-tu-mentoria">Mentoría privada 1 a 1 de dropshipping</a></li>
+<li><a href="/empieza-aqui-tu-mentoria">Mentoría privada 1 a 1 para vender en internet</a></li>
 <li><a href="https://academy.samuelgonzalez.org">SG Academy: cursos de paid media, datos y ecommerce</a></li>
-<li><a href="/diagnostico">Diagnóstico gratuito para tiendas de dropshipping</a></li>
+<li><a href="/diagnostico">Diagnóstico gratuito para vender en internet</a></li>
 <li><a href="/herramientas">Herramientas gratuitas de marketing e IA</a></li>
 <li><a href="/blog">Blog sobre paid media, datos, ecommerce y dropshipping</a></li>
 <li><a href="/google-ads-checklist">Checklist gratuito de Google Ads</a></li>
@@ -100,49 +100,49 @@ export const PAGES: PageSeo[] = [
   {
     path: '/empieza-aqui-tu-mentoria',
     kind: 'landing',
-    title: 'Mentoría Privada de Dropshipping 1 a 1 | Samuel González',
-    description: `Acompañamiento 1 a 1 para construir y escalar tu tienda de dropshipping: ${MENTORIA.horasMes} horas al mes, tareas, plan de entrenamiento y revisión de tus números. ${MENTORIA.precio} ${MENTORIA.periodo}.`,
-    h1: 'Deja de probar solo. Construye tu tienda con acompañamiento',
+    title: 'Mentoría Privada 1 a 1 para Vender en Internet | Samuel González',
+    description: `Acompañamiento 1 a 1 para vender en internet un producto o un servicio: ${MENTORIA.horasMes} horas al mes, tareas, plan de entrenamiento y revisión de tus números. ${MENTORIA.precio} ${MENTORIA.periodo}.`,
+    h1: 'Deja de probar solo. Vende en internet con acompañamiento',
     lastmod: LASTMOD,
     priority: '0.9',
     changefreq: 'monthly',
     faq: 'mentoria',
-    service: { name: 'Mentoría privada de dropshipping 1 a 1', price: String(MENTORIA.precio).replace(/[^0-9.]/g, '') },
+    service: { name: 'Mentoría privada 1 a 1 para vender en internet', price: String(MENTORIA.precio).replace(/[^0-9.]/g, '') },
     body: `
-<p>${MENTORIA.horasMes} horas al mes conmigo para decidir qué probar, qué apagar y qué escalar con tus propios números, con tareas y un plan de entrenamiento hecho para tu tienda.</p>
+<p>${MENTORIA.horasMes} horas al mes conmigo para decidir qué probar, qué apagar y qué escalar con tus propios números, con tareas y un plan de entrenamiento hecho para lo que vendes, sea un producto o un servicio.</p>
 <ul>
 <li>Inversión: ${MENTORIA.precio} ${MENTORIA.periodo} (unos ${MENTORIA.precioHora} por hora)</li>
 <li>${MENTORIA.horasMes} horas de sesiones privadas al mes, siempre 1 a 1 por videollamada</li>
 <li>${MENTORIA.cupos} cupos al mes</li>
 <li>Se renueva mes a mes, sin compromiso de varios meses</li>
 </ul>
-<p>Revisamos tu tienda, tus campañas de Meta y TikTok y tus números, y armamos un sistema para escalar. Si todavía no has vendido nada, la primera sesión se enfoca en elegir producto y montar la base correctamente.</p>
-<p>No se garantizan resultados: dependen de tu producto, tu mercado, tu ejecución y tu constancia. ¿Primera vez? Empieza con el <a href="/vender-en-internet">Blueprint Vender en Internet</a> o haz el <a href="/diagnostico">diagnóstico de tu tienda</a>.</p>`,
+<p>Revisamos tu oferta, tus campañas de Meta y TikTok y tus números, y armamos un sistema para escalar. Si todavía no has vendido nada, la primera sesión se enfoca en elegir qué vender y montar la base correctamente.</p>
+<p>No se garantizan resultados: dependen de tu oferta, tu mercado, tu ejecución y tu constancia. ¿Primera vez? Empieza con el <a href="/vender-en-internet">Blueprint Vender en Internet</a> o haz el <a href="/diagnostico">diagnóstico gratuito</a>.</p>`,
   },
   {
     path: '/diagnostico',
     kind: 'tool',
-    title: 'Diagnóstico Gratis para Tiendas de Dropshipping | Samuel González',
+    title: 'Diagnóstico Gratis para Vender en Internet | Samuel González',
     description:
-      'Responde sobre visitas, ventas, pauta y entregas. El diagnóstico calcula tu conversión, tu costo por pedido y tu retorno, y te da un plan de 14 días para tu cuello de botella.',
-    h1: 'Descubre qué está frenando tu tienda de dropshipping, con tus propios números',
+      'Responde según lo que vendes o quieres vender: producto, artesanía, algo digital o servicio. El diagnóstico calcula tu conversión, tu costo por venta y tu retorno, y te da un plan de 14 días para tu cuello de botella.',
+    h1: 'Descubre qué está frenando tus ventas en internet, con tus propios números',
     lastmod: LASTMOD,
     priority: '0.8',
     changefreq: 'monthly',
-    tool: { name: 'Diagnóstico para Dropshippers (Ruta Clara)', category: 'BusinessApplication' },
+    tool: { name: 'Diagnóstico para Vender en Internet (Ruta Clara)', category: 'BusinessApplication' },
     body: `
-<p>Respondes sobre tus visitas, ventas, pauta, entregas, herramientas y habilidades. El diagnóstico calcula tu conversión, tu costo por pedido y tu retorno, y te dice dónde está tu cuello de botella real.</p>
-<ul><li>12 a 16 preguntas según tu etapa</li><li>4 minutos con números aproximados</li><li>Plan de 14 días para tu punto más débil</li></ul>
+<p>Respondes sobre lo que vendes, tus visitas, ventas, pauta, herramientas y habilidades. El diagnóstico calcula tu conversión, tu costo por venta y tu retorno, y te dice dónde está tu cuello de botella real.</p>
+<ul><li>13 a 17 preguntas según tu etapa</li><li>4 minutos con números aproximados</li><li>Plan de 14 días para tu punto más débil</li></ul>
 <p>Gratis. Si luego quieres acompañamiento, mira la <a href="/empieza-aqui-tu-mentoria">mentoría privada</a>.</p>`,
   },
   {
     path: '/recursos/ruta-clara',
     kind: 'tool',
     canonicalPath: '/diagnostico',
-    title: 'Diagnóstico Gratis para Tiendas de Dropshipping | Samuel González',
+    title: 'Diagnóstico Gratis para Vender en Internet | Samuel González',
     description:
-      'Responde sobre visitas, ventas, pauta y entregas. El diagnóstico calcula tu conversión, tu costo por pedido y tu retorno, y te da un plan de 14 días para tu cuello de botella.',
-    h1: 'Diagnóstico para Dropshippers',
+      'Responde según lo que vendes o quieres vender: producto, artesanía, algo digital o servicio. El diagnóstico calcula tu conversión, tu costo por venta y tu retorno, y te da un plan de 14 días para tu cuello de botella.',
+    h1: 'Diagnóstico para Vender en Internet',
     lastmod: LASTMOD,
     priority: '0.1',
     changefreq: 'yearly',
@@ -151,10 +151,10 @@ export const PAGES: PageSeo[] = [
   {
     path: '/herramientas',
     kind: 'hub',
-    title: 'Herramientas Gratuitas de Marketing y Dropshipping | Samuel González',
+    title: 'Herramientas Gratuitas de Marketing y Ventas en Internet | Samuel González',
     description:
-      'Herramientas gratuitas: Documentos Fundacionales con IA, diagnóstico para dropshippers, convertidor de imágenes a WebP, lector de texto a voz y checklist de Google Ads.',
-    h1: 'Herramientas gratuitas para marketing y dropshipping',
+      'Herramientas gratuitas: Documentos Fundacionales con IA, diagnóstico para vender en internet, convertidor de imágenes a WebP, lector de texto a voz y checklist de Google Ads.',
+    h1: 'Herramientas gratuitas para marketing y ventas en internet',
     lastmod: LASTMOD,
     priority: '0.8',
     changefreq: 'monthly',
@@ -162,7 +162,7 @@ export const PAGES: PageSeo[] = [
 <p>Utilidades que uso y construyo para mi trabajo en paid media, datos y ecommerce. Todas son gratuitas.</p>
 <ul>
 <li><a href="/herramientas/foundational-docs">Documentos Fundacionales con IA</a>: genera los 4 documentos de tu marca.</li>
-<li><a href="/diagnostico">Diagnóstico para Dropshippers</a>: diagnóstico de tu tienda de dropshipping.</li>
+<li><a href="/diagnostico">Diagnóstico para Vender en Internet</a>: descubre qué frena tus ventas, vendas un producto o un servicio.</li>
 <li><a href="https://webp-converter.samuelgonzalez.org/">WiPi Converter</a>: convierte tus imágenes a WebP gratis.</li>
 <li><a href="/herramientas/text-reader">Lector de Texto</a>: convierte cualquier texto a voz con controles de reproducción.</li>
 <li><a href="/google-ads-checklist">Google Ads ROAS+ Checklist</a>: 21 elementos críticos para campañas rentables.</li>

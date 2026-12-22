@@ -10,7 +10,7 @@ export default function Herramientas() {
       <div className="max-w-4xl mx-auto px-6 py-16 md:py-24">
         <p className="label-mono mb-4">Herramientas</p>
         <h1 className="display-xl text-4xl sm:text-5xl md:text-6xl mb-4">
-          Herramientas gratuitas para <span className="glow">marketing y dropshipping</span>
+          Herramientas gratuitas para <span className="glow">marketing y ventas en internet</span>
         </h1>
         <p className="text-ice text-base md:text-lg max-w-2xl mb-12">
           Utilidades que uso y construyo para mi trabajo en paid media, datos y ecommerce. Todas son

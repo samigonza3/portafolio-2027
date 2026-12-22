@@ -31,7 +31,7 @@ const llms = `# ${SITE_NAME}
 
 > ${seo.DEFAULT_DESCRIPTION} Sitio personal en español, con sede en ${contacto.ciudad}.
 
-Samuel González es Paid Media & Data Analyst (Google Ads, Meta Ads, TikTok Ads, Microsoft Advertising), tiene una maestría en Data Science, enseña marketing digital y visualización de datos en universidades de Cali, y ofrece mentoría de dropshipping 1 a 1.
+Samuel González es Paid Media & Data Analyst (Google Ads, Meta Ads, TikTok Ads, Microsoft Advertising), tiene una maestría en Tecnologías de la Información para la Analítica de Datos, enseña marketing digital y visualización de datos en universidades de Cali, y ofrece mentoría 1 a 1 para vender en internet.
 
 ## Páginas principales
 ${main.map((p) => line(p.title.split(" | ")[0], `${SITE_URL}${p.path}`, p.description)).join('\n')}

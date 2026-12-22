@@ -1289,11 +1289,11 @@ function HomePage() {
             <div>
               <span className="label-mono !text-signal-amber mb-3 block">Herramienta gratuita</span>
               <h3 className="text-2xl md:text-3xl font-extrabold mb-2">
-                <span className="glow-amber">Diagnóstico para Dropshippers</span>
+                <span className="glow-amber">Diagnóstico para Vender en Internet</span>
               </h3>
               <p className="text-ice text-sm max-w-xl">
-                Responde unas preguntas sobre tu tienda y descubre cuál es el cuello de botella
-                que hoy te frena las ventas, con un plan de acción para los próximos 14 días.
+                Responde unas preguntas sobre lo que vendes o quieres vender y descubre cuál es el
+                cuello de botella que hoy te frena, con un plan de acción para los próximos 14 días.
               </p>
             </div>
             <Link to="/diagnostico" className="btn-amber shrink-0">
@@ -1425,21 +1425,21 @@ function HomePage() {
               <div className="max-w-2xl">
                 <span className="label-mono !text-cyan-400 mb-4 block">Vender en internet</span>
                 <h3 className="display-xl text-3xl sm:text-4xl md:text-5xl mb-4">
-                  Inicia tu camino en el{' '}
+                  Vende lo tuyo{' '}
                   <span className="text-cyan-400 drop-shadow-[0_0_18px_rgba(34,211,238,0.45)]">
-                    comercio electrónico
+                    sin dejar tu trabajo
                   </span>
                 </h3>
                 <p className="text-ice text-sm md:text-base leading-relaxed">
-                  Deja de probar solo. Te acompaño paso a paso a construir una tienda que venda:
-                  producto, pauta y operación, con el mismo sistema que aplico todos los días.
+                  Un producto, una artesanía, algo digital o un servicio. Primero decides qué vender
+                  y después sigues un orden claro: grupo gratis, Blueprint y mentoría 1 a 1.
                 </p>
               </div>
               <Link
                 to="/vender-en-internet"
                 className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#FF2D55] hover:bg-[#e6234c] text-white font-bold text-sm sm:text-base px-7 py-4 transition-all hover:-translate-y-0.5 shadow-[0_12px_32px_-8px_rgba(255,45,85,0.6)]"
               >
-                Quiero empezar mi tienda <ArrowRight className="w-4 h-4" />
+                Ver por dónde empezar <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

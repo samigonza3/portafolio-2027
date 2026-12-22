@@ -34,18 +34,18 @@ export const FAQS_MENTORIA = [
   },
   {
     q: '¿Qué pasa si todavía no he vendido nada?',
-    a: 'Puedes entrar igual, siempre que tengas el capital y el tiempo para probar. La primera sesión se enfoca en elegir producto y montar la base correctamente.',
+    a: 'Puedes entrar igual, siempre que tengas el capital y el tiempo para probar. La primera sesión se enfoca en elegir qué vender y montar la base correctamente.',
   },
   {
     q: '¿Las sesiones son en grupo?',
-    a: 'No. Todas las sesiones son 1 a 1, solo tú y yo por videollamada, para trabajar directamente sobre tu tienda y tus números.',
+    a: 'No. Todas las sesiones son 1 a 1, solo tú y yo por videollamada, para trabajar directamente sobre tu negocio y tus números.',
   },
   {
     q: '¿Qué necesito tener listo para la primera sesión?',
-    a: 'Acceso a tu tienda y a tus cuentas de anuncios si ya las tienes, tus números del último mes y claridad sobre cuánto capital y tiempo puedes invertir.',
+    a: 'Acceso a tu página o tienda y a tus cuentas de anuncios si ya las tienes, tus números del último mes y claridad sobre cuánto capital y tiempo puedes invertir.',
   },
   {
     q: '¿Me garantizas resultados?',
-    a: 'No. Te doy método, números y acompañamiento directo, pero los resultados dependen de tu producto, tu mercado, tu ejecución y tu constancia.',
+    a: 'No. Te doy método, números y acompañamiento directo, pero los resultados dependen de tu oferta, tu mercado, tu ejecución y tu constancia.',
   },
 ];
