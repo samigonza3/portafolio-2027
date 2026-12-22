@@ -21,6 +21,8 @@ import type { RutaClaraLead } from './components/RutaClaraDiagnostico';
 import { Paginas } from './rutas';
 import { posts } from './data/posts';
 import { CONTACTO } from './data/contacto';
+import { teaching } from './data/trayectoria';
+import LogosMarquee from './components/LogosMarquee';
 import RouteMeta from './components/RouteMeta';
 import CookieBanner from './components/CookieBanner';
 import NotFound from './components/NotFound';
@@ -116,49 +118,6 @@ const experiences = [
   },
 ];
 
-const teaching = [
-  {
-    name: 'Universidad Icesi',
-    course: 'Manejo de Plataformas Digitales',
-    city: 'Cali, Colombia',
-    logo: '/logo-icesi.webp',
-  },
-  {
-    name: 'Universidad de San Buenaventura Cali',
-    course: 'Visualización de Datos',
-    city: 'Cali, Colombia',
-    logo: '/logo-usb-cali.webp',
-  },
-  {
-    name: 'Partners Academy',
-    course: 'Content Marketing · Diplomado en Marketing Digital',
-    city: 'Virtual',
-    logo: '/logo-partners-academy.webp',
-  },
-];
-
-const companies = [
-  { name: 'Smartmuscle Lab', logo: '/OIP.webp' },
-  { name: 'Telefonica Hispam', logo: '/Telefonica-Logo-500x281.png' },
-  { name: 'UNICEF', logo: '/logo-UNICEF-500x281.webp' },
-  { name: 'Applebees', logo: '/applebees-png-logo-6501.webp' },
-  { name: 'CarSync', logo: '/logo_black.svg' },
-  { name: 'Banco de Occidente', logo: '/Banco_de_Occidente_logo.png' },
-  { name: 'El Bardo Bogotá', logo: '/el_bardo.webp' },
-  { name: 'Learn English', logo: '/learn_english_international_logo.jpg' },
-  { name: 'Tres Cuatro Cinco Bogotá', logo: '/tres_cuatro_cinco.webp' },
-  { name: 'Tay Beach', logo: '/tay_beach.jpg' },
-  // Logos con fondo propio o en color claro: el campo `bg` pinta la
-  // tarjeta del mismo color del logo para que no quede un recuadro encima.
-  { name: 'Distrito Salvaje Food Hall', logo: '/logo-distrito-salvaje.webp', bg: '#0B1533' },
-  { name: 'Sr. Buñuelo', logo: '/logo-sr-bunuelo.webp', bg: '#F6B001' },
-  { name: 'Bâoli Miami', logo: '/logo-baoli-miami.webp' },
-  { name: 'IRRVRNT', logo: '/logo-irrvrnt.webp', bg: '#DB6C3E' },
-  { name: 'Debora', logo: '/logo-debora.webp', bg: '#000000' },
-  { name: 'Easy American Ride Services', logo: '/logo-easy-american.webp', bg: '#1B073C' },
-  { name: 'Attar Perfumería', logo: '/logo-attar.webp', bg: '#1B4668' },
-];
-
 // Campo de estrellas animado (firma visual del sistema azul galaxia).
 // Se reutiliza como el "bloque de foto" del hero, en vez de fotografía real.
 const ROLES = [
@@ -189,37 +148,6 @@ function RolesMarquee() {
                 {role}
                 <span className="text-star-light">·</span>
               </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// Barra de logos de marcas con scroll infinito, mismo patrón que RolesMarquee.
-function LogosMarquee() {
-  return (
-    <div className="marquee">
-      <div className="marquee-track marquee-track--slow">
-        {[0, 1].map((rep) => (
-          <div key={rep} className="flex items-center gap-4 shrink-0 pr-4">
-            {companies.map((company, index) => (
-              <div
-                key={`${rep}-${index}`}
-                className={`flex items-center justify-center p-6 border border-star-light/15 rounded-card h-24 w-40 shrink-0 ${
-                  company.bg ? '' : 'bg-frost/95'
-                }`}
-                style={company.bg ? { backgroundColor: company.bg } : undefined}
-                title={company.name}
-              >
-                <img
-                  src={company.logo}
-                  alt={company.name}
-                  className={`${company.bg ? 'max-h-16' : 'max-h-12'} max-w-full object-contain`}
-                  loading="lazy"
-                />
-              </div>
             ))}
           </div>
         ))}

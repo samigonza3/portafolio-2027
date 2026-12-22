@@ -92,8 +92,9 @@ export const PAGES: PageSeo[] = [
 <h3>3. Mentoría 1 a 1 (${MENTORIA.precio} ${MENTORIA.periodo})</h3><p>${MENTORIA.horasMes} horas al mes conmigo para revisar tu sistema, tus números y tus tareas. Hay ${MENTORIA.cupos} cupos. <a href="/empieza-aqui-tu-mentoria">Ver la mentoría</a>.</p>
 <h2>Qué hay dentro del Blueprint</h2>
 <p>Etapa 00: qué voy a vender, entre producto físico, artesanía, producto digital o servicio. Etapas 01 a 04: si estás listo, tu oferta y tu precio, tu marca y dónde te van a comprar. Etapas 05 y 06: contenido y marketing. Etapas 07 a 09: confirmar cada venta, acompañar al cliente y entregar bien. Etapa 10: cómo multiplicar lo que ya funciona. Al final: los números del negocio, un plan de 4 semanas y una lista para revisar antes de publicar.</p>
-<h2>Quién lo hizo</h2>
-<p>Samuel González, profesional en Marketing con maestría en Ciencia de Datos. Más de 15 años en marketing digital, docente universitario y operador de sus propias tiendas en Colombia.</p>
+<h2>Quién es Samuel González</h2>
+<p>Más de 15 años en marketing digital, ecommerce y desarrollo web, y operador de sus propias tiendas en Colombia. Magíster en Tecnologías de la Información para la Analítica de Datos de la Universidad de San Buenaventura Cali. Ha trabajado con Telefónica Hispam, UNICEF Colombia, Banco de Occidente y Smartmuscle Lab, y ha dado clase en la Universidad Icesi, la Universidad de San Buenaventura Cali y Partners Academy.</p>
+<p>Entre abril y septiembre de 2026 sus tiendas generaron 4.305 pedidos de producto físico.</p>
 <p>Este material es educativo. No promete ingresos: el resultado depende de tu oferta, tu ejecución y tu constancia.</p>`,
   },
   {
