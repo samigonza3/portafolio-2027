@@ -30,7 +30,7 @@ const porRuta: [RegExp, Nombre][] = [
   [/^(\/recursos)?\/google-ads-checklist$/, 'GoogleAdsChecklist'],
   [/^\/herramientas\/foundational-docs$/, 'FoundationalDocsTool'],
   [/^(\/diagnostico|\/recursos\/ruta-clara)$/, 'RutaClaraDiagnostico'],
-  [/^\/mentoria-dropshipping$/, 'DropshippingMentoria'],
+  [/^\/vender-en-internet$/, 'DropshippingMentoria'],
   [/^\/empieza-aqui-tu-mentoria$/, 'MentoriaPrivada'],
   [/^\/admin\/calendario$/, 'AdminCalendario'],
   [/^\/reservar-espacio$/, 'ReservarEspacio'],

@@ -64,7 +64,7 @@ export const PAGES: PageSeo[] = [
 <p>Enseño visualización de datos en la Universidad de San Buenaventura Cali y Manejo de Plataformas Digitales en la Universidad Icesi.</p>
 <h2>Empieza por aquí</h2>
 <ul>
-<li><a href="/mentoria-dropshipping">Mentoría de dropshipping: sistema paso a paso para vender por internet</a></li>
+<li><a href="/vender-en-internet">Vender en internet: grupo gratis, Blueprint y mentoría 1 a 1</a></li>
 <li><a href="/empieza-aqui-tu-mentoria">Mentoría privada 1 a 1 de dropshipping</a></li>
 <li><a href="https://academy.samuelgonzalez.org">SG Academy: cursos de paid media, datos y ecommerce</a></li>
 <li><a href="/diagnostico">Diagnóstico gratuito para tiendas de dropshipping</a></li>
@@ -74,7 +74,7 @@ export const PAGES: PageSeo[] = [
 </ul>`,
   },
   {
-    path: '/mentoria-dropshipping',
+    path: '/vender-en-internet',
     kind: 'landing',
     title: 'Vender en internet sin dejar tu trabajo | Samuel González',
     description:
@@ -117,7 +117,7 @@ export const PAGES: PageSeo[] = [
 <li>Se renueva mes a mes, sin compromiso de varios meses</li>
 </ul>
 <p>Revisamos tu tienda, tus campañas de Meta y TikTok y tus números, y armamos un sistema para escalar. Si todavía no has vendido nada, la primera sesión se enfoca en elegir producto y montar la base correctamente.</p>
-<p>No se garantizan resultados: dependen de tu producto, tu mercado, tu ejecución y tu constancia. ¿Primera vez? Empieza con el <a href="/mentoria-dropshipping">Blueprint Vender en Internet</a> o haz el <a href="/diagnostico">diagnóstico de tu tienda</a>.</p>`,
+<p>No se garantizan resultados: dependen de tu producto, tu mercado, tu ejecución y tu constancia. ¿Primera vez? Empieza con el <a href="/vender-en-internet">Blueprint Vender en Internet</a> o haz el <a href="/diagnostico">diagnóstico de tu tienda</a>.</p>`,
   },
   {
     path: '/diagnostico',

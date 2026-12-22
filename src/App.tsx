@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, Suspense } from 'react';
-import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   Megaphone,
   Code2,
@@ -539,7 +539,7 @@ function HerramientaLink({
 // Oscuro por defecto. La preferencia se guarda en localStorage ('theme') y
 // se aplica en <html data-theme> (index.html la aplica antes de pintar para
 // evitar parpadeo). Algunas rutas con paleta propia se fuerzan a oscuro.
-const FORZAR_OSCURO = /^\/(mentoria-dropshipping|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|google-ads-checklist|recursos\/google-ads-checklist)\/?$/;
+const FORZAR_OSCURO = /^\/(vender-en-internet|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|google-ads-checklist|recursos\/google-ads-checklist)\/?$/;
 
 type Tema = 'dark' | 'light';
 
@@ -712,7 +712,7 @@ function NavBar({ tema, alternar, forzado }: { tema: Tema; alternar: () => void;
             Blog
           </Link>
           <Link
-            to="/mentoria-dropshipping"
+            to="/vender-en-internet"
             className="label-mono !text-muted hover:!text-frost transition-colors"
           >
             Mentoría
@@ -754,7 +754,7 @@ function NavBar({ tema, alternar, forzado }: { tema: Tema; alternar: () => void;
           <Link to="/blog" onClick={closeMobile} className={linkMobile}>
             Blog
           </Link>
-          <Link to="/mentoria-dropshipping" onClick={closeMobile} className={linkMobile}>
+          <Link to="/vender-en-internet" onClick={closeMobile} className={linkMobile}>
             Mentoría
           </Link>
           <a href={ACADEMY_URL} onClick={closeMobile} className={linkMobile}>
@@ -848,10 +848,10 @@ function Footer() {
                 </HerramientaLink>
               ))}
               <Link
-                to="/mentoria-dropshipping"
+                to="/vender-en-internet"
                 className="text-ice hover:text-star-light transition-colors"
               >
-                Mentoría Dropshipping
+                Vender en internet
               </Link>
               <a href={ACADEMY_URL} className="text-ice hover:text-star-light transition-colors">
                 SG Academy
@@ -1413,7 +1413,7 @@ function HomePage() {
         </div>
 
         {/* Banner promocional de la Mentoría: usa la misma paleta de la
-            landing /mentoria-dropshipping (negro a nebula, acento cian y
+            landing /vender-en-internet (negro a nebula, acento cian y
             botón rojo) para que el salto entre páginas se sienta continuo. */}
         <div className="max-w-6xl mx-auto px-6 pb-16 md:pb-24">
           <div className="force-dark relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-black via-space-950 to-nebula p-8 md:p-12">
@@ -1423,7 +1423,7 @@ function HomePage() {
             />
             <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
               <div className="max-w-2xl">
-                <span className="label-mono !text-cyan-400 mb-4 block">Mentoría de Dropshipping</span>
+                <span className="label-mono !text-cyan-400 mb-4 block">Vender en internet</span>
                 <h3 className="display-xl text-3xl sm:text-4xl md:text-5xl mb-4">
                   Inicia tu camino en el{' '}
                   <span className="text-cyan-400 drop-shadow-[0_0_18px_rgba(34,211,238,0.45)]">
@@ -1436,7 +1436,7 @@ function HomePage() {
                 </p>
               </div>
               <Link
-                to="/mentoria-dropshipping"
+                to="/vender-en-internet"
                 className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#FF2D55] hover:bg-[#e6234c] text-white font-bold text-sm sm:text-base px-7 py-4 transition-all hover:-translate-y-0.5 shadow-[0_12px_32px_-8px_rgba(255,45,85,0.6)]"
               >
                 Quiero empezar mi tienda <ArrowRight className="w-4 h-4" />
@@ -1500,7 +1500,7 @@ export default function App() {
   // footer son "fugas" que sacan al visitante antes de que convierta, así
   // que no se muestran en esa ruta (misma lógica que funnels de referencia
   // como masterescala.co).
-  const isLandingPage = /^\/(mentoria-dropshipping|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario)\/?$/.test(location.pathname);
+  const isLandingPage = /^\/(vender-en-internet|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario)\/?$/.test(location.pathname);
 
   return (
     <>
@@ -1513,7 +1513,8 @@ export default function App() {
           <Route path="/blog" element={<Paginas.Blog />} />
           <Route path="/blog/:slug" element={<Paginas.BlogPost />} />
           <Route path="/herramientas/foundational-docs" element={<Paginas.FoundationalDocsTool />} />
-          <Route path="/mentoria-dropshipping" element={<Paginas.DropshippingMentoria />} />
+          <Route path="/vender-en-internet" element={<Paginas.DropshippingMentoria />} />
+          <Route path="/mentoria-dropshipping" element={<Navigate to="/vender-en-internet" replace />} />
           <Route path="/empieza-aqui-tu-mentoria" element={<Paginas.MentoriaPrivada />} />
           <Route path="/google-ads-checklist" element={<Paginas.GoogleAdsChecklist />} />
           <Route path="/recursos/google-ads-checklist" element={<Paginas.GoogleAdsChecklist />} />

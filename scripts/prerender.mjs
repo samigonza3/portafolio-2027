@@ -60,7 +60,7 @@ const website = {
 
 const NAV = [
   ['Inicio', '/'],
-  ['Mentoría de dropshipping', '/mentoria-dropshipping'],
+  ['Vender en internet', '/vender-en-internet'],
   ['Mentoría privada', '/empieza-aqui-tu-mentoria'],
   ['SG Academy', 'https://academy.samuelgonzalez.org'],
   ['Diagnóstico', '/diagnostico'],
@@ -288,7 +288,10 @@ writeFileSync(
 // la misma de los canonicals y el sitemap.
 const routes = [...PAGES.map((x) => x.path), ...posts.map((x) => `/blog/${x.slug}`)].filter((p) => p !== '/');
 // Redirecciones 301 de URLs antiguas (links ya compartidos) hacia la ruta vigente.
-const LEGACY_REDIRECTS = [['/comienza-aqui-tu-mentoria', '/empieza-aqui-tu-mentoria']];
+const LEGACY_REDIRECTS = [
+  ['/comienza-aqui-tu-mentoria', '/empieza-aqui-tu-mentoria'],
+  ['/mentoria-dropshipping', '/vender-en-internet'],
+];
 const legacy = LEGACY_REDIRECTS.map(([from, to]) => `${from}  ${to}  301!`);
 const rules = [...legacy, ...routes.map((p) => `${p}  ${p}/index.html  200!`)];
 writeFileSync(resolve(DIST, '_redirects'), `${rules.join('\n')}\n/*  /404.html  404\n`);

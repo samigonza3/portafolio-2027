@@ -33,7 +33,7 @@ import { FAQS_MENTORIA as FAQS } from '../data/faqs';
 // Landing de la Mentoría privada (/empieza-aqui-tu-mentoria)
 // Punto de llegada para quien ya decidió ir por la mentoría: explica
 // qué se hace, cómo, en qué formato y con qué condiciones, y cierra con
-// el mismo formulario de reserva de /mentoria-dropshipping.
+// el mismo formulario de reserva de /vender-en-internet.
 // ============================================================
 
 const PRECIO = `${MENTORIA.precio} ${MENTORIA.periodo}`;
@@ -376,7 +376,7 @@ export default function MentoriaPrivada() {
             ))}
           </div>
           <p className="text-center mt-5">
-            <Link to="/mentoria-dropshipping" className="text-xs text-muted underline hover:text-frost">
+            <Link to="/vender-en-internet" className="text-xs text-muted underline hover:text-frost">
               Ver las capturas de estos resultados
             </Link>
           </p>
