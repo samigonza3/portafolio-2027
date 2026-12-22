@@ -404,16 +404,14 @@ export default function DropshippingMentoria() {
 
       {/* Quién soy */}
       <section id="quien-soy" className="max-w-5xl mx-auto px-3 sm:px-6 py-14 border-t border-star-light/15 scroll-mt-4">
-        <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-8 md:gap-12 items-center">
+        <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 items-start sm:items-center">
           <img
-            src="/hero-tesis-640.webp"
-            srcSet="/hero-tesis-400.webp 400w, /hero-tesis-640.webp 640w, /hero-tesis-900.webp 900w"
-            sizes="(min-width: 768px) 380px, 92vw"
-            alt="Samuel González presentando su trabajo de grado de maestría en la Universidad de San Buenaventura Cali"
-            width={640}
-            height={853}
+            src="/samuel-instagram.webp"
+            alt="Retrato de Samuel González"
+            width={320}
+            height={320}
             loading="lazy"
-            className="w-full aspect-[4/3] md:aspect-[3/4] object-cover object-[50%_25%] rounded-2xl border border-star-light/25"
+            className="w-36 h-36 shrink-0 rounded-full object-cover border-2 border-star-light/40"
           />
           <div>
             <h2 className="text-2xl md:text-3xl font-extrabold mb-4">Soy Samuel González</h2>
