@@ -9,7 +9,7 @@
 // en App.tsx y vuelve a hacer build. El sitemap se genera solo.
 // Los posts del blog salen de posts.ts, no hay que tocarlos aquí.
 // ============================================================
-import { MENTORIA, BLUEPRINT } from './oferta';
+import { MENTORIA, BLUEPRINT, GRUPO_NOMBRE } from './oferta';
 
 export const SITE_URL = 'https://samuelgonzalez.org';
 export const SITE_NAME = 'Samuel González';
@@ -76,23 +76,25 @@ export const PAGES: PageSeo[] = [
   {
     path: '/mentoria-dropshipping',
     kind: 'landing',
-    title: 'Curso y Mentoría de Dropshipping en Colombia | Samuel González',
+    title: 'Vender en internet sin dejar tu trabajo | Samuel González',
     description:
-      'Aprende el sistema de dropshipping paso a paso: caso de estudio gratis, Blueprint, comunidad de WhatsApp y mentoría 1 a 1 para vender por internet desde cero.',
-    h1: 'Te enseño el sistema de dropshipping para que vendas lo que sea por internet',
+      `Elige qué vender, sea un producto físico, una artesanía, un producto digital o un servicio, y sigue 10 etapas en orden. Grupo gratis, Blueprint de ${BLUEPRINT.precio} y mentoría 1 a 1.`,
+    h1: 'Aprende a vender en internet un producto o un servicio sin dejar tu trabajo',
     lastmod: LASTMOD,
     priority: '0.9',
     changefreq: 'monthly',
     faq: 'dropshipping',
     body: `
-<p>Descarga gratis el caso de estudio de cómo una tienda de dropshipping desde cero llegó a $10.000 USD de facturación en el mes 2, y elige cómo dar el paso.</p>
-<h2>3 formas de dar el paso</h2>
-<h3>1. Comunidad de WhatsApp (gratis)</h3><p>Un grupo donde comparto recursos, resuelvo dudas rápidas y aviso cuando publico contenido nuevo sobre ecommerce y dropshipping.</p>
-<h3>2. Blueprint: cómo hacer dropshipping paso a paso (${BLUEPRINT.precio}, pago único)</h3><p>El mapa visual y el PDF con el paso a paso para arrancar desde cero: de la idea al primer pedido.</p>
-<h3>3. Mentoría 1 a 1 (${MENTORIA.precio} ${MENTORIA.periodo})</h3><p>Acompañamiento privado con revisión de tu tienda, tus campañas y tus números para escalar con sistema. <a href="/empieza-aqui-tu-mentoria">Ver la mentoría completa</a>.</p>
-<h2>Sobre el mentor</h2>
-<p>Más de 15 años de experiencia en marketing digital, ecommerce y desarrollo web. Paid Media &amp; Data Analyst en IFMG, docente universitario y operador de tiendas propias de dropshipping en Colombia.</p>
-<p>Los resultados mencionados no son típicos ni garantizados: dependen de tu esfuerzo, producto, mercado y ejecución.</p>`,
+<p>Primero decides qué vender. Después sigues un orden claro, con números reales y sin promesas de ingreso.</p>
+<h2>Tres formas de empezar</h2>
+<h3>1. Grupo ${GRUPO_NOMBRE} (gratis)</h3><p>Un grupo de WhatsApp para preguntar lo básico sin pena, recibir una lección por semana y enterarte de las clases en vivo. Es el lugar para quien todavía no sabe qué vender.</p>
+<h3>2. ${BLUEPRINT.nombre} (${BLUEPRINT.precio}, pago único)</h3><p>Una guía de 40 páginas y un mapa resumido en una imagen. Te dice en qué orden hacer las cosas, desde elegir qué vender hasta medir tus primeras ventas. Pagas por llave Bre-B y te lo envío el mismo día que confirmo tu pago.</p>
+<h3>3. Mentoría 1 a 1 (${MENTORIA.precio} ${MENTORIA.periodo})</h3><p>${MENTORIA.horasMes} horas al mes conmigo para revisar tu sistema, tus números y tus tareas. Hay ${MENTORIA.cupos} cupos. <a href="/empieza-aqui-tu-mentoria">Ver la mentoría</a>.</p>
+<h2>Qué hay dentro del Blueprint</h2>
+<p>Etapa 00: qué voy a vender, entre producto físico, artesanía, producto digital o servicio. Etapas 01 a 04: si estás listo, tu oferta y tu precio, tu marca y dónde te van a comprar. Etapas 05 y 06: contenido y marketing. Etapas 07 a 09: confirmar cada venta, acompañar al cliente y entregar bien. Etapa 10: cómo multiplicar lo que ya funciona. Al final: los números del negocio, un plan de 4 semanas y una lista para revisar antes de publicar.</p>
+<h2>Quién lo hizo</h2>
+<p>Samuel González, profesional en Marketing con maestría en Ciencia de Datos. Más de 15 años en marketing digital, docente universitario y operador de sus propias tiendas en Colombia.</p>
+<p>Este material es educativo. No promete ingresos: el resultado depende de tu oferta, tu ejecución y tu constancia.</p>`,
   },
   {
     path: '/empieza-aqui-tu-mentoria',
@@ -114,7 +116,7 @@ export const PAGES: PageSeo[] = [
 <li>Se renueva mes a mes, sin compromiso de varios meses</li>
 </ul>
 <p>Revisamos tu tienda, tus campañas de Meta y TikTok y tus números, y armamos un sistema para escalar. Si todavía no has vendido nada, la primera sesión se enfoca en elegir producto y montar la base correctamente.</p>
-<p>No se garantizan resultados: dependen de tu producto, tu mercado, tu ejecución y tu constancia. ¿Primera vez? Empieza con el <a href="/mentoria-dropshipping">caso de estudio gratis y el Blueprint</a> o haz el <a href="/diagnostico">diagnóstico de tu tienda</a>.</p>`,
+<p>No se garantizan resultados: dependen de tu producto, tu mercado, tu ejecución y tu constancia. ¿Primera vez? Empieza con el <a href="/mentoria-dropshipping">Blueprint Vender en Internet</a> o haz el <a href="/diagnostico">diagnóstico de tu tienda</a>.</p>`,
   },
   {
     path: '/diagnostico',

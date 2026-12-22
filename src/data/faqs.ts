@@ -1,42 +1,25 @@
 // Preguntas frecuentes de las landings. Viven aquí para que las use tanto
 // la página (React) como el prerender (datos estructurados FAQPage).
-import { BLUEPRINT, MENTORIA } from './oferta';
+import { MENTORIA } from './oferta';
 
-const BLUEPRINT_PRICE = BLUEPRINT.precio;
 const PRECIO = `${MENTORIA.precio} ${MENTORIA.periodo}`;
 
 export const FAQS_DROPSHIPPING = [
   {
-    q: '¿Cómo recibo el caso de estudio?',
-    a: 'Deja tu nombre, correo y WhatsApp en el formulario de arriba. Apenas se envíe, se abre una ventana para descargar el PDF y unirte al grupo gratuito de WhatsApp.',
+    q: '¿Cómo recibo el Blueprint?',
+    a: 'Cuando confirmo tu pago te envío por WhatsApp el PDF y la imagen resumida, el mismo día.',
   },
   {
-    q: '¿Necesito experiencia previa para empezar?',
-    a: 'No. El Blueprint está pensado para arrancar desde cero, y en la comunidad y la mentoría resolvemos las dudas a medida que avanzas.',
+    q: '¿Me sirve si no vendo productos físicos?',
+    a: 'Sí. La etapa 00 te ayuda a elegir tu camino y cada etapa explica qué cambia para artesanía, producto digital o servicio.',
   },
   {
-    q: '¿Qué incluye el Blueprint?',
-    a: `Un mapa visual y un PDF con el paso a paso para lanzar tu tienda de dropshipping: producto, tienda, pauta y operación. Pago único de ${BLUEPRINT_PRICE} con acceso inmediato.`,
+    q: '¿Tengo que ver videos?',
+    a: 'No. Es una guía para leer y aplicar a tu ritmo, con tablas y plantillas.',
   },
   {
-    q: '¿La comunidad de WhatsApp tiene algún costo?',
-    a: 'No, es gratuita. Ahí comparto recursos, respondo dudas rápidas y aviso primero cuando publico contenido nuevo.',
-  },
-  {
-    q: '¿Cómo funciona la mentoría?',
-    a: 'Es acompañamiento 1 a 1, siempre en sesiones privadas por videollamada. Revisamos tu tienda, tus campañas y tus números, y armamos un sistema para escalar. Los cupos son limitados cada mes.',
-  },
-  {
-    q: '¿Qué pasa después de solicitar la llamada?',
-    a: 'Reviso tu solicitud y te escribo al correo para confirmar el horario según disponibilidad. En la llamada vemos si la mentoría encaja con tu momento y, si es así, coordinamos el pago y el arranque.',
-  },
-  {
-    q: '¿Necesito dinero para pauta?',
-    a: 'Sí. Para vender por internet necesitas un presupuesto para anuncios, además del costo de la tienda. En la mentoría definimos uno acorde a tu etapa para no quemar dinero probando.',
-  },
-  {
-    q: '¿Me garantizas resultados o ingresos específicos?',
-    a: 'No. Te doy un método basado en datos y acompañamiento directo, pero tus resultados dependen de tu producto, tu mercado, tu ejecución y tu constancia. Quien te prometa una cifra fija de ingresos te está vendiendo humo.',
+    q: '¿Puedo pagar desde fuera de Colombia?',
+    a: 'Sí. Escríbeme por WhatsApp y te paso la forma de pago.',
   },
 ];
 
