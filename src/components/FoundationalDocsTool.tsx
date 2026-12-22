@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback, type KeyboardEvent, type ChangeEvent } from 'react';
 import FoundationalDocsLanding from './FoundationalDocsLanding';
+import LogoClaude from './LogoClaude';
 import { DOCS } from '../data/foundationalDocs';
 import { ArrowRight, ArrowLeft, Copy, Check, Download, RotateCcw } from 'lucide-react';
 
@@ -436,7 +437,9 @@ export default function FoundationalDocsTool() {
               </div>
 
               <div className="card-galaxy p-8 max-w-xl mx-auto">
-                <h3 className="text-lg font-extrabold mb-4">Cómo usarlo</h3>
+                <h3 className="text-lg font-extrabold mb-4 flex items-center gap-2.5">
+                  <LogoClaude className="w-6 h-6" /> Cómo usarlo en Claude
+                </h3>
                 <ol className="space-y-3 text-sm text-muted">
                   <li>
                     <span className="text-star-light font-bold">1.</span> Ve a{' '}
@@ -455,6 +458,10 @@ export default function FoundationalDocsTool() {
                   <li>
                     <span className="text-star-light font-bold">4.</span> Revisa los 4 documentos que te entregue y pide ajustes
                     específicos donde falte precisión.
+                  </li>
+                  <li>
+                    <span className="text-star-light font-bold">5.</span> Guarda los 4 documentos como archivos del Proyecto. Así
+                    cada chat nuevo parte de ese contexto.
                   </li>
                 </ol>
               </div>

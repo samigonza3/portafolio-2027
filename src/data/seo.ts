@@ -180,6 +180,10 @@ export const PAGES: PageSeo[] = [
     changefreq: 'monthly',
     tool: { name: 'Generador de Documentos Fundacionales con IA', category: 'BusinessApplication' },
     body: `
+<h2>¿Qué es un documento fundacional?</h2>
+<p>Es una hoja donde queda escrito lo que tu negocio ya sabe: contra quién compite, a quién le vende, qué ofrece y qué dudas resuelve.</p>
+<h2>Por qué tenerlos en un Proyecto de Claude</h2>
+<p>Claude no conoce tu negocio hasta que se lo cuentas. Si subes tus 4 documentos a un Proyecto, los usa como contexto en cada chat y no tienes que explicarle todo otra vez.</p>
 <p>Los Documentos Fundacionales ponen en orden tu mercado, tu cliente, tu oferta y las dudas que frenan la compra, para que escribas con evidencia y no a ciegas. Cada documento le entrega una idea al siguiente:</p>
 <ol><li>Investigación de mercado (Deep Research): ¿dónde hay un hueco?</li><li>Cliente ideal (Avatar): ¿a quién le duele?</li><li>Oferta (Offer): ¿qué le vas a dar?</li><li>Creencias necesarias (Necessary Beliefs): ¿qué debe creer para comprar?</li></ol>
 <p>Respondes 23 preguntas y recibes un solo prompt, listo para pegar en un Proyecto de Claude, que genera los 4 documentos. Gratis y sin registro, para un producto o un servicio.</p>`,
