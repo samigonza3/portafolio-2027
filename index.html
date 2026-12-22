@@ -55,7 +55,7 @@
     <!-- Tema: oscuro por defecto; aplica el claro guardado antes de pintar para evitar parpadeo (ver useTema en App.tsx). -->
     <script>
       try {
-        if (localStorage.getItem('theme') === 'light' && !/^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|google-ads-checklist|recursos\/google-ads-checklist)\/?$/.test(location.pathname)) {
+        if (localStorage.getItem('theme') === 'light' && !/^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|herramientas\/foundational-docs|google-ads-checklist|recursos\/google-ads-checklist)\/?$/.test(location.pathname)) {
           document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (e) {}

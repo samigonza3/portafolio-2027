@@ -216,8 +216,8 @@ function headBlock({ title, description, path, noindex, ogType = 'website', grap
 const SHELL_STYLE =
   '<style>#root .pre{background:#040817;color:#dbe4ff;font-family:system-ui,sans-serif;line-height:1.6;min-height:100vh;padding:24px;max-width:860px;margin:0 auto}#root .pre a{color:#7fa8ff}#root .pre nav a{margin-right:14px}</style>';
 
-// El diagnóstico es landing: su versión estática también va solo con el logo.
-const SOLO_LOGO = ['/diagnostico', '/recursos/ruta-clara'];
+// Páginas tipo landing: su versión estática también va solo con el logo.
+const SOLO_LOGO = ['/diagnostico', '/recursos/ruta-clara', '/herramientas/foundational-docs'];
 
 function shell(inner, path) {
   if (SOLO_LOGO.includes(path)) {

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, type KeyboardEvent, type ChangeEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronLeft, ArrowRight, ArrowLeft, Copy, Check, Download, RotateCcw } from 'lucide-react';
+import FoundationalDocsLanding from './FoundationalDocsLanding';
+import { DOCS } from '../data/foundationalDocs';
+import { ArrowRight, ArrowLeft, Copy, Check, Download, RotateCcw } from 'lucide-react';
 
 // ============================================================
 // Foundational Docs Tool
@@ -8,7 +9,8 @@ import { ChevronLeft, ArrowRight, ArrowLeft, Copy, Check, Download, RotateCcw } 
 // la información necesaria para el framework de 4 Documentos
 // Fundacionales (Deep Research, Avatar, Offer, Necessary Beliefs
 // Doc — "Mark Builds Brands") y al final entrega UN prompt único
-// listo para pegar en un Proyecto de Claude.
+// listo para pegar en un Proyecto de Claude. La portada (landing con
+// la explicación gráfica) vive en FoundationalDocsLanding.
 // ============================================================
 
 type FieldKey =
@@ -37,20 +39,13 @@ type FieldKey =
   | 'whyTrustYou';
 
 type Step =
+  | { type: 'landing' }
   | { type: 'chapter'; key: string; index: number; total: number; title: string; description: string }
   | { type: 'question'; field: FieldKey; label: string; placeholder: string; optional?: boolean; rows?: number }
   | { type: 'result' };
 
 const STEPS: Step[] = [
-  {
-    type: 'chapter',
-    key: 'intro',
-    index: 0,
-    total: 4,
-    title: 'Tus Documentos Fundacionales',
-    description:
-      'Responde estas preguntas cortas sobre tu marca. Al final vas a recibir un solo prompt, listo para pegar en un Proyecto de Claude, que le pide generar tus 4 Documentos Fundacionales: Deep Research, Avatar, Offer y Necessary Beliefs Doc.',
-  },
+  { type: 'landing' },
   { type: 'question', field: 'brandName', label: '¿Cómo se llama tu marca o negocio?', placeholder: 'Ej. Berberina Premium 1500' },
   { type: 'question', field: 'industry', label: '¿A qué industria o nicho pertenece?', placeholder: 'Ej. suplementos para control de glucosa y peso' },
   {
@@ -66,7 +61,7 @@ const STEPS: Step[] = [
     key: 'research',
     index: 1,
     total: 4,
-    title: '1 — Deep Research Doc',
+    title: DOCS[0].nombre,
     description: 'Mercado y competencia: qué vendes, contra quién compites y por qué eres distinto.',
   },
   { type: 'question', field: 'offering', label: '¿Qué producto o servicio principal ofreces?', placeholder: 'Describe qué vendes en una o dos frases' },
@@ -101,7 +96,7 @@ const STEPS: Step[] = [
     key: 'avatar',
     index: 2,
     total: 4,
-    title: '2 — Avatar Doc',
+    title: DOCS[1].nombre,
     description: 'Tu cliente ideal: quién es, qué le duele y qué transformación busca.',
   },
   {
@@ -141,7 +136,7 @@ const STEPS: Step[] = [
     key: 'offer',
     index: 3,
     total: 4,
-    title: '3 — Offer Doc',
+    title: DOCS[2].nombre,
     description: 'Tu oferta: qué incluye, cuánto cuesta y por qué funciona.',
   },
   {
@@ -184,7 +179,7 @@ const STEPS: Step[] = [
     key: 'beliefs',
     index: 4,
     total: 4,
-    title: '4 — Necessary Beliefs Doc',
+    title: DOCS[3].nombre,
     description: 'Las creencias que tu cliente necesita tener para decidirse a comprar.',
   },
   {
@@ -269,7 +264,7 @@ Para cada documento:
 function ProgressBar({ current, total }: { current: number; total: number }) {
   const pct = Math.min(100, Math.round((current / total) * 100));
   return (
-    <div className="fixed top-16 left-0 right-0 h-1 bg-space-800 z-40">
+    <div className="fixed top-0 left-0 right-0 h-1 bg-space-800 z-40">
       <div
         className="h-full bg-gradient-to-r from-star to-star-light transition-all duration-300"
         style={{ width: `${pct}%` }}
@@ -288,8 +283,10 @@ export default function FoundationalDocsTool() {
   const answeredCount = QUESTION_STEPS.filter((q) => data[q.field]?.trim()).length;
 
   useEffect(() => {
+    // La portada es larga: cada paso arranca desde arriba.
+    window.scrollTo({ top: 0, behavior: 'instant' });
     if (step.type === 'question') {
-      inputRef.current?.focus();
+      inputRef.current?.focus({ preventScroll: true });
     }
   }, [stepIndex, step.type]);
 
@@ -339,8 +336,10 @@ export default function FoundationalDocsTool() {
     setStepIndex(0);
   };
 
+  if (step.type === 'landing') return <FoundationalDocsLanding onStart={goNext} />;
+
   return (
-    <div className="min-h-screen bg-space-950 text-frost">
+    <div className="relative min-h-screen bg-space-950 text-frost">
       {step.type !== 'result' && <ProgressBar current={answeredCount} total={QUESTION_STEPS.length} />}
 
       <div
@@ -350,11 +349,7 @@ export default function FoundationalDocsTool() {
         }}
       />
 
-      <div className="relative max-w-2xl mx-auto px-6 pt-24 pb-16 min-h-screen flex flex-col">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted hover:text-frost transition-colors mb-10">
-          <ChevronLeft className="w-4 h-4" /> Volver al inicio
-        </Link>
-
+      <div className="relative max-w-2xl mx-auto px-6 py-16 min-h-screen flex flex-col">
         <div className="flex-1 flex flex-col justify-center">
           {step.type === 'chapter' && (
             <div className="text-center">
@@ -364,7 +359,7 @@ export default function FoundationalDocsTool() {
               <h1 className="display-xl text-4xl sm:text-5xl md:text-6xl mb-6">{step.title}</h1>
               <p className="text-ice text-lg max-w-lg mx-auto mb-10">{step.description}</p>
               <button onClick={goNext} className="btn-star mx-auto">
-                {stepIndex === 0 ? 'Comenzar' : 'Continuar'} <ArrowRight className="w-4 h-4" />
+                Continuar <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           )}
@@ -396,11 +391,9 @@ export default function FoundationalDocsTool() {
                 <button onClick={goNext} disabled={!canAdvance} className="btn-star disabled:opacity-40 disabled:cursor-not-allowed">
                   Siguiente <ArrowRight className="w-4 h-4" />
                 </button>
-                {stepIndex > 0 && (
-                  <button onClick={goBack} className="text-sm font-semibold text-muted hover:text-frost transition-colors inline-flex items-center gap-1.5">
-                    <ArrowLeft className="w-4 h-4" /> Atrás
-                  </button>
-                )}
+                <button onClick={goBack} className="text-sm font-semibold text-muted hover:text-frost transition-colors inline-flex items-center gap-1.5">
+                  <ArrowLeft className="w-4 h-4" /> Atrás
+                </button>
                 {step.optional && (
                   <button onClick={goNext} className="text-sm font-semibold text-muted hover:text-frost transition-colors">
                     Saltar esta pregunta →

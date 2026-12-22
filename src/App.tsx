@@ -539,7 +539,7 @@ function HerramientaLink({
 // Oscuro por defecto. La preferencia se guarda en localStorage ('theme') y
 // se aplica en <html data-theme> (index.html la aplica antes de pintar para
 // evitar parpadeo). Algunas rutas con paleta propia se fuerzan a oscuro.
-const FORZAR_OSCURO = /^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|google-ads-checklist|recursos\/google-ads-checklist)\/?$/;
+const FORZAR_OSCURO = /^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|herramientas\/foundational-docs|google-ads-checklist|recursos\/google-ads-checklist)\/?$/;
 
 type Tema = 'dark' | 'light';
 
@@ -678,7 +678,7 @@ function HerramientasMenu() {
   );
 }
 
-// Cabecera del diagnóstico: solo el logo, que lleva al inicio.
+// Cabecera de las herramientas tipo landing (diagnóstico y documentos fundacionales): solo el logo, que lleva al inicio.
 function CabeceraLogo() {
   return (
     <header className="bg-space-950 border-b border-star-light/15">
@@ -1514,14 +1514,14 @@ export default function App() {
   // que no se muestran en esa ruta (misma lógica que funnels de referencia
   // como masterescala.co).
   const isLandingPage = /^\/(vender-en-internet|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario)\/?$/.test(location.pathname);
-  // El diagnóstico también es landing: sin menú ni footer, solo con el logo.
-  const isDiagnostico = /^\/(diagnostico|recursos\/ruta-clara)\/?$/.test(location.pathname);
+  // El diagnóstico y los documentos fundacionales también son landing: sin menú ni footer, solo con el logo.
+  const soloLogo = /^\/(diagnostico|recursos\/ruta-clara|herramientas\/foundational-docs)\/?$/.test(location.pathname);
 
   return (
     <>
       <ScrollToTop />
       <RouteMeta />
-      {isDiagnostico ? <CabeceraLogo /> : !isLandingPage && <NavBar tema={tema} alternar={alternar} forzado={forzado} />}
+      {soloLogo ? <CabeceraLogo /> : !isLandingPage && <NavBar tema={tema} alternar={alternar} forzado={forzado} />}
       <Suspense fallback={<div className="min-h-screen bg-space-950" />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -1545,7 +1545,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-      {!isLandingPage && !isDiagnostico && <Footer />}
+      {!isLandingPage && !soloLogo && <Footer />}
       <CookieBanner />
     </>
   );

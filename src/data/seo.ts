@@ -174,14 +174,15 @@ export const PAGES: PageSeo[] = [
     title: 'Documentos Fundacionales con IA: Generador Gratis | Samuel González',
     description:
       'Herramienta gratuita que genera tu prompt para crear los 4 Documentos Fundacionales de tu marca con IA: Deep Research, Avatar, Offer y Necessary Beliefs.',
-    h1: 'Tus Documentos Fundacionales con IA',
+    h1: 'Tu próximo anuncio empieza en 4 documentos',
     lastmod: LASTMOD,
     priority: '0.8',
     changefreq: 'monthly',
     tool: { name: 'Generador de Documentos Fundacionales con IA', category: 'BusinessApplication' },
     body: `
-<p>Responde preguntas cortas sobre tu marca. Al final recibes un solo prompt, listo para pegar en un Proyecto de Claude, que genera tus 4 Documentos Fundacionales: Deep Research Doc (mercado y competencia), Avatar, Offer y Necessary Beliefs Doc.</p>
-<p>Gratis y sin registro. Más herramientas en <a href="/herramientas">/herramientas</a>.</p>`,
+<p>Los Documentos Fundacionales ponen en orden tu mercado, tu cliente, tu oferta y las dudas que frenan la compra, para que escribas con evidencia y no a ciegas. Cada documento le entrega una idea al siguiente:</p>
+<ol><li>Investigación de mercado (Deep Research): ¿dónde hay un hueco?</li><li>Cliente ideal (Avatar): ¿a quién le duele?</li><li>Oferta (Offer): ¿qué le vas a dar?</li><li>Creencias necesarias (Necessary Beliefs): ¿qué debe creer para comprar?</li></ol>
+<p>Respondes 23 preguntas y recibes un solo prompt, listo para pegar en un Proyecto de Claude, que genera los 4 documentos. Gratis y sin registro, para un producto o un servicio.</p>`,
   },
   {
     path: '/herramientas/text-reader',
