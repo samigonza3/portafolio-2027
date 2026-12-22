@@ -539,7 +539,7 @@ function HerramientaLink({
 // Oscuro por defecto. La preferencia se guarda en localStorage ('theme') y
 // se aplica en <html data-theme> (index.html la aplica antes de pintar para
 // evitar parpadeo). Algunas rutas con paleta propia se fuerzan a oscuro.
-const FORZAR_OSCURO = /^\/(vender-en-internet|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|google-ads-checklist|recursos\/google-ads-checklist)\/?$/;
+const FORZAR_OSCURO = /^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|google-ads-checklist|recursos\/google-ads-checklist)\/?$/;
 
 type Tema = 'dark' | 'light';
 
@@ -675,6 +675,17 @@ function HerramientasMenu() {
         </div>
       )}
     </div>
+  );
+}
+
+// Cabecera del diagnóstico: solo el logo, sin enlaces que saquen al visitante.
+function CabeceraLogo() {
+  return (
+    <header className="bg-space-950 border-b border-star-light/15">
+      <div className="h-16 px-6 flex items-center justify-center">
+        <span className="font-sans font-extrabold text-lg tracking-tight text-frost whitespace-nowrap">Samuel González</span>
+      </div>
+    </header>
   );
 }
 
@@ -1501,12 +1512,14 @@ export default function App() {
   // que no se muestran en esa ruta (misma lógica que funnels de referencia
   // como masterescala.co).
   const isLandingPage = /^\/(vender-en-internet|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario)\/?$/.test(location.pathname);
+  // El diagnóstico también es landing: sin menú ni footer, solo con el logo.
+  const isDiagnostico = /^\/(diagnostico|recursos\/ruta-clara)\/?$/.test(location.pathname);
 
   return (
     <>
       <ScrollToTop />
       <RouteMeta />
-      {!isLandingPage && <NavBar tema={tema} alternar={alternar} forzado={forzado} />}
+      {isDiagnostico ? <CabeceraLogo /> : !isLandingPage && <NavBar tema={tema} alternar={alternar} forzado={forzado} />}
       <Suspense fallback={<div className="min-h-screen bg-space-950" />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -1530,7 +1543,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-      {!isLandingPage && <Footer />}
+      {!isLandingPage && !isDiagnostico && <Footer />}
       <CookieBanner />
     </>
   );
