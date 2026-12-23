@@ -1509,13 +1509,11 @@ function ScrollToTop() {
 export default function App() {
   const location = useLocation();
   const { tema, alternar, forzado } = useTema();
-  // La página de Mentoría es un landing page de venta directa: el menú y el
-  // footer son "fugas" que sacan al visitante antes de que convierta, así
-  // que no se muestran en esa ruta (misma lógica que funnels de referencia
-  // como masterescala.co).
-  const isLandingPage = /^\/(empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario)\/?$/.test(location.pathname);
-  // La oferta, el diagnóstico y los documentos fundacionales también son landing: sin menú ni footer, solo con el logo.
-  const soloLogo = /^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|herramientas\/foundational-docs)\/?$/.test(location.pathname);
+  // Reservas y calendario no llevan menú, logo ni footer.
+  const isLandingPage = /^\/(reservar-espacio|admin\/calendario)\/?$/.test(location.pathname);
+  // Landings: el menú y el footer son "fugas" que sacan al visitante antes de
+  // que convierta, así que solo llevan el logo enlazado al inicio.
+  const soloLogo = /^\/(vender-en-internet|empieza-aqui-tu-mentoria|diagnostico|recursos\/ruta-clara|herramientas\/foundational-docs)\/?$/.test(location.pathname);
 
   return (
     <>
