@@ -54,24 +54,9 @@ const PAGES = [
     text: 'Calificas tus ideas de 1 a 5 en los cuatro caminos y te quedas con una.',
   },
   {
-    file: 'servicio-en-paquete',
-    title: 'Tu oficio en un paquete',
-    text: 'Pasas de "hago diseño" a una oferta con resultado, tiempo y precio.',
-  },
-  {
-    file: 'artesania-precio',
-    title: 'El precio de lo que haces a mano',
-    text: 'Una fórmula que cobra los materiales y también tus horas.',
-  },
-  {
     file: 'mensajes-para-copiar',
     title: 'Mensajes para copiar',
     text: 'Textos de WhatsApp para confirmar pedidos, encargos, accesos y citas.',
-  },
-  {
-    file: 'senales-de-pauta',
-    title: 'Qué hacer con cada anuncio',
-    text: 'Una tabla que te dice cuándo apagarlo, cambiarlo o subirle el presupuesto.',
   },
   {
     file: 'plan-4-semanas',
@@ -130,7 +115,7 @@ const RESULTS = [
 
 // Fila que se desliza con el dedo en celular y pasa a cuadrícula en pantallas grandes.
 const SWIPE_ROW =
-  'flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-3 px-3 scroll-px-3 pb-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 sm:overflow-visible';
+  'flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-3 px-3 scroll-px-3 pb-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:gap-5 sm:overflow-visible';
 
 function BuyButton({ className = '' }: { className?: string }) {
   return (
@@ -159,7 +144,7 @@ function PagesGallery() {
 
   return (
     <>
-      <div className={SWIPE_ROW}>
+      <div className={`${SWIPE_ROW} sm:grid-cols-3`}>
         {PAGES.map((p) => (
           <button
             key={p.file}
@@ -262,7 +247,7 @@ export default function DropshippingMentoria() {
           </div>
           <a href="#quien-soy" className="mt-6 inline-flex items-center gap-3 text-left group">
             <img
-              src="/samuel-perfil.6836711e.jpg"
+              src="/samuel-instagram.webp"
               alt=""
               width={44}
               height={44}
@@ -327,7 +312,7 @@ export default function DropshippingMentoria() {
           Páginas para usar, no solo para leer
         </h2>
         <p className="text-ice text-center max-w-xl mx-auto mb-8">
-          Seis de las 40 páginas de la guía completa. Toca una para leerla en grande.
+          La guía trae más de 10 páginas prácticas para llenar, copiar y aplicar. Mira tres: toca una para leerla en grande.
         </p>
         <PagesGallery />
         <div className="mt-8 flex justify-center">
@@ -482,7 +467,7 @@ export default function DropshippingMentoria() {
         <p className="text-ice text-center max-w-xl mx-auto mb-8">
           Capturas reales de mis paneles en 2026, en pesos colombianos. Son ventas de producto físico.
         </p>
-        <div className={SWIPE_ROW}>
+        <div className={`${SWIPE_ROW} sm:grid-cols-2 lg:grid-cols-3`}>
           {RESULTS.map((r) => (
             <figure key={r.src} className="snap-start shrink-0 w-[86%] sm:w-auto">
               <a href={r.src} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-white p-2 aspect-[16/10]">
