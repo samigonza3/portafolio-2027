@@ -1513,9 +1513,9 @@ export default function App() {
   // footer son "fugas" que sacan al visitante antes de que convierta, así
   // que no se muestran en esa ruta (misma lógica que funnels de referencia
   // como masterescala.co).
-  const isLandingPage = /^\/(vender-en-internet|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario)\/?$/.test(location.pathname);
-  // El diagnóstico y los documentos fundacionales también son landing: sin menú ni footer, solo con el logo.
-  const soloLogo = /^\/(diagnostico|recursos\/ruta-clara|herramientas\/foundational-docs)\/?$/.test(location.pathname);
+  const isLandingPage = /^\/(empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario)\/?$/.test(location.pathname);
+  // La oferta, el diagnóstico y los documentos fundacionales también son landing: sin menú ni footer, solo con el logo.
+  const soloLogo = /^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|herramientas\/foundational-docs)\/?$/.test(location.pathname);
 
   return (
     <>
