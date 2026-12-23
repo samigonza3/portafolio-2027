@@ -9,7 +9,6 @@ import {
 } from '../data/oferta';
 import { FAQS_DROPSHIPPING as FAQS } from '../data/faqs';
 import { teaching } from '../data/trayectoria';
-import LogosMarquee from './LogosMarquee';
 import { ArrowRight, MessageCircle, BookOpen, Video, Linkedin, Wallet, X, ZoomIn } from 'lucide-react';
 
 // ============================================================
@@ -62,6 +61,26 @@ const PAGES = [
     file: 'plan-4-semanas',
     title: 'Plan de 4 semanas',
     text: 'Qué haces cada semana y cómo sabes que ya terminaste.',
+  },
+];
+
+// Clientes reales de la mentoría, contados por Samuel. No son citas: solo se
+// pasan a formato de cita con palabras aprobadas por cada persona.
+const STORIES = [
+  {
+    name: 'Yamilet',
+    age: 45,
+    text: 'Desde hace tiempo quería montar una tienda virtual con su esposo. En la mentoría lograron dar el primer paso.',
+  },
+  {
+    name: 'Martha',
+    age: 65,
+    text: 'No sabía usar inteligencia artificial. En la mentoría logramos ponerla a trabajar más enfocada y más rápido en su emprendimiento de joyas.',
+  },
+  {
+    name: 'Andrés',
+    age: 20,
+    text: 'Su sueño era vender por internet. En la mentoría logramos que lo cumpliera y generara ingresos propios.',
   },
 ];
 
@@ -262,12 +281,26 @@ export default function DropshippingMentoria() {
         </div>
       </section>
 
-      {/* Marcas */}
-      <section className="max-w-5xl mx-auto px-3 sm:px-6 py-10 border-t border-star-light/15">
-        <h2 className="text-lg md:text-xl font-extrabold mb-6 text-center">
-          Marcas que han confiado en mi trabajo
+      {/* Casos de la mentoría */}
+      <section className="max-w-5xl mx-auto px-3 sm:px-6 py-14 border-t border-star-light/15">
+        <h2 className="text-2xl md:text-3xl font-extrabold mb-3 text-center">
+          Personas que dieron el paso en la mentoría
         </h2>
-        <LogosMarquee />
+        <p className="text-ice text-center max-w-xl mx-auto mb-8">
+          Tres casos de mis clientes, contados por mí.
+        </p>
+        <ul className="grid md:grid-cols-3 gap-4 md:gap-6">
+          {STORIES.map((c) => (
+            <li key={c.name} className="card-galaxy p-6">
+              <p className="text-lg font-extrabold text-frost">{c.name}</p>
+              <p className="text-star-light text-sm font-bold mb-3">{c.age} años</p>
+              <p className="text-ice leading-relaxed">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="text-muted text-sm text-center mt-6">
+          Cada caso es distinto. El resultado depende de tu oferta, tu ejecución y tu constancia.
+        </p>
       </section>
 
       {/* Vistazo del mapa resumido */}
