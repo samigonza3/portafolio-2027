@@ -66,21 +66,26 @@ const PAGES = [
 
 // Clientes reales de la mentoría, contados por Samuel. No son citas: solo se
 // pasan a formato de cita con palabras aprobadas por cada persona.
+// Sus avances fueron en la mentoría: `guide` dice qué trae el Blueprint para quien
+// está en ese mismo punto, sin atribuirle a la guía el resultado de ellos.
 const STORIES = [
   {
     name: 'Yamilet',
     age: 45,
-    text: 'Desde hace tiempo quería montar una tienda virtual con su esposo. En la mentoría lograron dar el primer paso.',
+    text: 'Desde hace tiempo quería montar una tienda virtual con su esposo. Ya dieron el primer paso.',
+    guide: 'Un plan de 4 semanas para dar tu primer paso en orden.',
   },
   {
     name: 'Martha',
     age: 65,
-    text: 'No sabía usar inteligencia artificial. En la mentoría logramos ponerla a trabajar más enfocada y más rápido en su emprendimiento de joyas.',
+    text: 'No sabía usar inteligencia artificial. Hoy trabaja más enfocada y más rápido en su emprendimiento de joyas.',
+    guide: 'Cómo elegir tu pieza estrella y ponerle precio, si vendes lo que haces a mano.',
   },
   {
     name: 'Andrés',
     age: 20,
-    text: 'Su sueño era vender por internet. En la mentoría logramos que lo cumpliera y generara ingresos propios.',
+    text: 'Su sueño era vender por internet. Lo cumplió y generó ingresos propios.',
+    guide: 'Cómo decidir qué vender y a qué precio, con números.',
   },
 ];
 
@@ -296,25 +301,39 @@ export default function DropshippingMentoria() {
         </div>
       </section>
 
-      {/* Casos de la mentoría */}
+      {/* Casos de clientes, con lo que trae el Blueprint para cada punto de partida */}
       <section className="max-w-5xl mx-auto px-3 sm:px-6 py-14 border-t border-star-light/15">
-        <h2 className="text-2xl md:text-3xl font-extrabold mb-3 text-center">
-          Personas que dieron el paso en la mentoría
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-center">
+          ¿Te pareces a <span className="text-star-light">alguno de ellos</span>?
         </h2>
-        <p className="text-ice text-center max-w-xl mx-auto mb-8">
-          Tres casos de mis clientes, contados por mí.
+        <p className="text-ice text-center max-w-xl mx-auto mb-8 leading-relaxed">
+          Son clientes de mi mentoría y te cuento sus casos. Si estás en un punto parecido, el Blueprint te
+          muestra por dónde empezar.
         </p>
         <ul className="grid md:grid-cols-3 gap-4 md:gap-6">
           {STORIES.map((c) => (
-            <li key={c.name} className="card-galaxy p-6">
-              <p className="text-lg font-extrabold text-frost">{c.name}</p>
-              <p className="text-star-light text-sm font-bold mb-3">{c.age} años</p>
-              <p className="text-ice leading-relaxed">{c.text}</p>
+            <li key={c.name} className="card-galaxy overflow-hidden flex flex-col">
+              <div className="p-6 flex-1">
+                <p className="text-lg font-extrabold text-frost">
+                  {c.name}, <span className="text-star-light">{c.age} años</span>
+                </p>
+                <p className="text-ice leading-relaxed mt-3">{c.text}</p>
+              </div>
+              <div className="p-6 bg-star/20 border-t border-star-light/30 md:min-h-[9.5rem]">
+                <p className="flex items-center gap-2 text-star-light text-sm font-bold mb-2">
+                  <BookOpen aria-hidden="true" className="w-4 h-4" /> Para ti, en el Blueprint
+                </p>
+                <p className="text-frost font-semibold leading-snug">{c.guide}</p>
+              </div>
             </li>
           ))}
         </ul>
-        <p className="text-muted text-sm text-center mt-6">
-          Cada caso es distinto. El resultado depende de tu oferta, tu ejecución y tu constancia.
+        <div className="mt-8 flex justify-center">
+          <BuyButton className="w-full sm:w-auto" />
+        </div>
+        <p className="text-muted text-sm text-center max-w-xl mx-auto mt-6">
+          Ellos avanzaron con la mentoría. Cada caso es distinto: el resultado depende de tu oferta, tu
+          ejecución y tu constancia.
         </p>
       </section>
 
