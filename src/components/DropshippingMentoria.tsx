@@ -264,7 +264,7 @@ export default function DropshippingMentoria() {
         </div>
         <div className="md:self-start md:mt-6">
           <p className="text-ice text-base sm:text-lg max-w-xl mx-auto md:mx-0 mb-6">
-            <strong className="text-frost">40 páginas</strong> que te enseñarán desde cero a construir tus
+            <strong className="text-frost">Más de 40 páginas</strong> que te enseñarán desde cero a construir tus
             propios ingresos adicionales.
           </p>
           <div className="flex flex-col gap-3 sm:items-center md:items-start">
