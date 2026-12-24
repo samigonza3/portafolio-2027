@@ -85,7 +85,7 @@ export const PAGES: PageSeo[] = [
     changefreq: 'monthly',
     faq: 'dropshipping',
     body: `
-<p>Primero decides qué vender. Después sigues un orden claro, con números reales y sin promesas de ingreso.</p>
+<p>40 páginas que te enseñarán desde cero a construir tus propios ingresos adicionales.</p>
 <h2>Tres formas de empezar</h2>
 <h3>1. Grupo ${GRUPO_NOMBRE} (gratis)</h3><p>Un grupo de WhatsApp para preguntar lo básico sin pena, recibir una lección por semana y enterarte de las clases en vivo. Es el lugar para quien todavía no sabe qué vender.</p>
 <h3>2. ${BLUEPRINT.nombre} (${BLUEPRINT.precio}, pago único)</h3><p>Una guía de 40 páginas y un mapa resumido en una imagen. Te dice en qué orden hacer las cosas, desde elegir qué vender hasta medir tus primeras ventas. Pagas por llave Bre-B y te lo envío el mismo día que confirmo tu pago.</p>
