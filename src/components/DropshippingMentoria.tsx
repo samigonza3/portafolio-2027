@@ -549,7 +549,7 @@ export default function DropshippingMentoria() {
       {/* Para quién es */}
       <section className="max-w-5xl mx-auto px-3 sm:px-6 py-16 border-t border-star-light/15">
         <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-10 text-center">
-          ¿Es <span className="text-star-light [text-shadow:0_0_28px_rgba(62,123,255,0.6)]">para ti</span>?
+          ¿El Blueprint es <span className="whitespace-nowrap text-star-light [text-shadow:0_0_28px_rgba(62,123,255,0.6)]">para ti</span>?
         </h2>
         <ul className="grid md:grid-cols-2 gap-4 md:gap-6">
           {FOR_YOU.map(({ icon: Icon, label, title, text }) => (
