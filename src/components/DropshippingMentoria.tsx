@@ -9,7 +9,7 @@ import {
 } from '../data/oferta';
 import { FAQS_DROPSHIPPING as FAQS } from '../data/faqs';
 import { teaching } from '../data/trayectoria';
-import { ArrowRight, MessageCircle, BookOpen, Video, Linkedin, Wallet, X, ZoomIn } from 'lucide-react';
+import { ArrowRight, MessageCircle, BookOpen, Video, Linkedin, Wallet, X, ZoomIn, Compass, RotateCcw, Check } from 'lucide-react';
 
 // ============================================================
 // Página de la oferta: Vender en internet sin dejar tu trabajo.
@@ -81,6 +81,21 @@ const STORIES = [
     name: 'Andrés',
     age: 20,
     text: 'Su sueño era vender por internet. En la mentoría logramos que lo cumpliera y generara ingresos propios.',
+  },
+];
+
+const FOR_YOU = [
+  {
+    icon: Compass,
+    label: 'Si vas a empezar',
+    title: 'Tienes un solo ingreso y quieres sumar otro sin renunciar',
+    text: 'Te falta saber por dónde empezar.',
+  },
+  {
+    icon: RotateCcw,
+    label: 'Si ya lo intentaste',
+    title: 'Ya intentaste vender y te frenaste',
+    text: 'Quieres un orden que no dependa de la suerte.',
   },
 ];
 
@@ -517,20 +532,55 @@ export default function DropshippingMentoria() {
       </section>
 
       {/* Para quién es */}
-      <section className="max-w-3xl mx-auto px-3 sm:px-6 py-14 border-t border-star-light/15">
-        <h2 className="text-2xl md:text-3xl font-extrabold mb-8 text-center">Para quién es</h2>
-        <div className="space-y-4 text-ice leading-relaxed">
-          <p>
-            Para ti si tienes un solo ingreso y quieres sumar otro sin renunciar, pero no sabes por dónde
-            empezar.
-          </p>
-          <p>
-            Para ti si ya intentaste vender, te frenaste y quieres un orden que no dependa de la suerte.
-          </p>
-          <p>
-            No es para ti si buscas ingresos rápidos o garantizados. Empezar es fácil; ganar exige
-            método, tiempo y algo de capital.
-          </p>
+      <section className="max-w-5xl mx-auto px-3 sm:px-6 py-16 border-t border-star-light/15">
+        <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-10 text-center">
+          ¿Es <span className="text-star-light [text-shadow:0_0_28px_rgba(62,123,255,0.6)]">para ti</span>?
+        </h2>
+        <ul className="grid md:grid-cols-2 gap-4 md:gap-6">
+          {FOR_YOU.map(({ icon: Icon, label, title, text }) => (
+            <li
+              key={label}
+              className="relative overflow-hidden rounded-card border border-star-light/45 bg-gradient-to-br from-star/35 via-space-800 to-space-800 p-6 sm:p-8 shadow-star"
+            >
+              <Icon
+                aria-hidden="true"
+                strokeWidth={1.25}
+                className="absolute right-5 top-5 w-14 h-14 text-star-light opacity-50"
+              />
+              <div className="relative">
+                <p className="inline-flex items-center gap-2 text-star-light text-sm font-bold mb-5">
+                  <span className="grid place-items-center w-7 h-7 rounded-full bg-star text-white">
+                    <Check aria-hidden="true" className="w-4 h-4" strokeWidth={3} />
+                  </span>
+                  {label}
+                </p>
+                <h3 className="text-2xl md:text-[1.75rem] font-extrabold leading-tight text-frost mb-3">
+                  {title}
+                </h3>
+                <p className="text-ice leading-relaxed">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 md:mt-6 rounded-card border border-dashed border-star-light/30 p-6 sm:p-8 md:flex md:items-center md:justify-between md:gap-10">
+          <div className="flex gap-3">
+            <span className="grid place-items-center shrink-0 w-7 h-7 rounded-full border border-star-light/45 text-ice">
+              <X aria-hidden="true" className="w-4 h-4" strokeWidth={3} />
+            </span>
+            <p className="text-lg font-bold text-frost leading-snug">
+              No es para ti si buscas ingresos rápidos o garantizados.
+            </p>
+          </div>
+          <div className="mt-5 md:mt-0 md:shrink-0">
+            <p className="text-ice text-sm mb-3">Empezar es fácil. Ganar exige:</p>
+            <ul className="flex flex-wrap gap-2">
+              {['Método', 'Tiempo', 'Algo de capital'].map((t) => (
+                <li key={t} className="rounded-full bg-space-800 border border-star-light/30 px-4 py-2 text-sm font-bold text-frost">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
