@@ -66,26 +66,25 @@ const PAGES = [
 
 // Clientes reales de la mentoría, contados por Samuel. No son citas: solo se
 // pasan a formato de cita con palabras aprobadas por cada persona.
-// Sus avances fueron en la mentoría: `guide` dice qué trae el Blueprint para quien
-// está en ese mismo punto, sin atribuirle a la guía el resultado de ellos.
+// Sus avances fueron en la mentoría: no atribuírselos al Blueprint.
 const STORIES = [
   {
     name: 'Yamilet',
     age: 45,
-    text: 'Desde hace tiempo quería montar una tienda virtual con su esposo. Ya dieron el primer paso.',
-    guide: 'Un plan de 4 semanas para dar tu primer paso en orden.',
+    before: 'Llevaba tiempo queriendo montar una tienda virtual con su esposo.',
+    after: 'Los dos ya dieron el primer paso.',
   },
   {
     name: 'Martha',
     age: 65,
-    text: 'No sabía usar inteligencia artificial. Hoy trabaja más enfocada y más rápido en su emprendimiento de joyas.',
-    guide: 'Cómo elegir tu pieza estrella y ponerle precio, si vendes lo que haces a mano.',
+    before: 'No sabía usar inteligencia artificial.',
+    after: 'Trabaja más enfocada y más rápido en su emprendimiento de joyas.',
   },
   {
     name: 'Andrés',
     age: 20,
-    text: 'Su sueño era vender por internet. Lo cumplió y generó ingresos propios.',
-    guide: 'Cómo decidir qué vender y a qué precio, con números.',
+    before: 'Soñaba con vender por internet.',
+    after: 'Cumplió su sueño y generó ingresos propios.',
   },
 ];
 
@@ -301,39 +300,36 @@ export default function DropshippingMentoria() {
         </div>
       </section>
 
-      {/* Casos de clientes, con lo que trae el Blueprint para cada punto de partida */}
+      {/* Casos de clientes y paso siguiente: el Blueprint */}
       <section className="max-w-5xl mx-auto px-3 sm:px-6 py-14 border-t border-star-light/15">
-        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-center">
-          ¿Te pareces a <span className="text-star-light">alguno de ellos</span>?
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-center">
+          Ellos ya <span className="text-star-light">dieron el paso</span>
         </h2>
-        <p className="text-ice text-center max-w-xl mx-auto mb-8 leading-relaxed">
-          Son clientes de mi mentoría y te cuento sus casos. Si estás en un punto parecido, el Blueprint te
-          muestra por dónde empezar.
-        </p>
+        <p className="text-ice text-center mb-8">Tres clientes de mi mentoría.</p>
         <ul className="grid md:grid-cols-3 gap-4 md:gap-6">
           {STORIES.map((c) => (
-            <li key={c.name} className="card-galaxy overflow-hidden flex flex-col">
-              <div className="p-6 flex-1">
-                <p className="text-lg font-extrabold text-frost">
-                  {c.name}, <span className="text-star-light">{c.age} años</span>
-                </p>
-                <p className="text-ice leading-relaxed mt-3">{c.text}</p>
-              </div>
-              <div className="p-6 bg-star/20 border-t border-star-light/30 md:min-h-[9.5rem]">
-                <p className="flex items-center gap-2 text-star-light text-sm font-bold mb-2">
-                  <BookOpen aria-hidden="true" className="w-4 h-4" /> Para ti, en el Blueprint
-                </p>
-                <p className="text-frost font-semibold leading-snug">{c.guide}</p>
-              </div>
+            <li key={c.name} className="card-galaxy p-6">
+              <p className="text-xl font-extrabold text-frost mb-4">
+                {c.name}, {c.age} años
+              </p>
+              <p className="text-muted text-sm font-bold">Antes</p>
+              <p className="text-ice leading-relaxed mb-4 md:min-h-[5rem]">{c.before}</p>
+              <p className="text-star-light text-sm font-bold">Después</p>
+              <p className="text-frost font-semibold leading-relaxed">{c.after}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex justify-center">
-          <BuyButton className="w-full sm:w-auto" />
+        <div className="mt-6 rounded-card border border-star-light/45 bg-gradient-to-br from-star/35 via-space-800 to-space-800 p-6 sm:p-8 text-center md:text-left md:flex md:items-center md:justify-between md:gap-10">
+          <div>
+            <h3 className="text-2xl font-extrabold text-frost mb-2">Tu primer paso es el Blueprint</h3>
+            <p className="text-ice leading-relaxed">
+              La guía que te lleva en orden, desde decidir qué vender hasta medir tus primeras ventas.
+            </p>
+          </div>
+          <BuyButton className="mt-6 md:mt-0 w-full md:w-auto md:shrink-0" />
         </div>
-        <p className="text-muted text-sm text-center max-w-xl mx-auto mt-6">
-          Ellos avanzaron con la mentoría. Cada caso es distinto: el resultado depende de tu oferta, tu
-          ejecución y tu constancia.
+        <p className="text-muted text-sm text-center mt-6">
+          Cada caso es distinto. El resultado depende de tu oferta, tu ejecución y tu constancia.
         </p>
       </section>
 
