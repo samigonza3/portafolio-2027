@@ -202,13 +202,13 @@ export default function MentoriaPrivada() {
               Ver cómo funciona
             </a>
           </div>
-          <div className="grid grid-cols-3 max-w-2xl mx-auto rounded-2xl border border-teal-400/25 bg-space-900/70 divide-x divide-star-light/15">
+          <div className="grid grid-cols-[1.4fr_1fr_1fr] sm:grid-cols-3 max-w-2xl mx-auto rounded-2xl border border-teal-400/25 bg-space-900/70 divide-x divide-star-light/15">
             {[
               { v: MENTORIA.precio, l: `${MENTORIA.periodo} · ${MENTORIA.precioUsd}` },
               { v: `${MENTORIA.horasMes} h`, l: 'de sesiones al mes' },
               { v: String(MENTORIA.cupos), l: 'cupos al mes' },
             ].map((s) => (
-              <div key={s.l} className="px-3 py-4 sm:py-5">
+              <div key={s.l} className="px-2 sm:px-3 py-4 sm:py-5">
                 <p className="font-display font-bold text-lg sm:text-3xl text-frost">{s.v}</p>
                 <p className="text-muted text-[11px] sm:text-xs mt-1">{s.l}</p>
               </div>
