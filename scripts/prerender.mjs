@@ -298,8 +298,13 @@ const LEGACY_REDIRECTS = [
   ['/comienza-aqui-tu-mentoria', '/empieza-aqui-tu-mentoria'],
   ['/mentoria-dropshipping', '/vender-en-internet'],
 ];
+// Rutas que atiende otro sitio de Netlify sin cambiar la dirección visible.
+const PROXIES = [
+  ['/recursos/contenido-que-vende', 'https://contenido-que-vende-sg.netlify.app/recursos/contenido-que-vende'],
+];
+const proxies = PROXIES.flatMap(([from, to]) => [`${from}  ${to}  200!`, `${from}/*  ${to}/:splat  200!`]);
 const legacy = LEGACY_REDIRECTS.map(([from, to]) => `${from}  ${to}  301!`);
-const rules = [...legacy, ...routes.map((p) => `${p}  ${p}/index.html  200!`)];
+const rules = [...legacy, ...proxies, ...routes.map((p) => `${p}  ${p}/index.html  200!`)];
 writeFileSync(resolve(DIST, '_redirects'), `${rules.join('\n')}\n/*  /404.html  404\n`);
 
 // 4) Verificación rápida
