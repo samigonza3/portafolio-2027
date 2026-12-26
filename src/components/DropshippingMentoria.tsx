@@ -273,15 +273,6 @@ export default function DropshippingMentoria() {
           </p>
           <div className="flex flex-col gap-3 sm:items-center md:items-start">
             <BuyButton />
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track('click_grupo_gratis')}
-              className="btn-ghost justify-center"
-            >
-              <MessageCircle className="w-4 h-4 shrink-0" /> Entrar gratis al grupo {GRUPO_NOMBRE}
-            </a>
           </div>
           <a href="#quien-soy" className="mt-6 inline-flex items-center gap-3 text-left group">
             <img
