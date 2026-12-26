@@ -374,6 +374,59 @@ export default function DropshippingMentoria() {
         </div>
       </section>
 
+      {/* Para quién es */}
+      <section className="max-w-5xl mx-auto px-3 sm:px-6 py-16 border-t border-star-light/15">
+        <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-10 text-center">
+          ¿El Blueprint es <span className="whitespace-nowrap text-star-light [text-shadow:0_0_28px_rgba(62,123,255,0.6)]">para ti</span>?
+        </h2>
+        <ul className="grid md:grid-cols-2 gap-4 md:gap-6">
+          {FOR_YOU.map(({ icon: Icon, label, title, text }) => (
+            <li
+              key={label}
+              className="relative overflow-hidden rounded-card border border-star-light/45 bg-gradient-to-br from-star/35 via-space-800 to-space-800 p-6 sm:p-8 shadow-star"
+            >
+              <Icon
+                aria-hidden="true"
+                strokeWidth={1.25}
+                className="absolute right-5 top-5 w-14 h-14 text-star-light opacity-50"
+              />
+              <div className="relative">
+                <p className="inline-flex items-center gap-2 text-star-light text-sm font-bold mb-5">
+                  <span className="grid place-items-center w-7 h-7 rounded-full bg-star text-white">
+                    <Check aria-hidden="true" className="w-4 h-4" strokeWidth={3} />
+                  </span>
+                  {label}
+                </p>
+                <h3 className="text-2xl md:text-[1.75rem] font-extrabold leading-tight text-frost mb-3">
+                  {title}
+                </h3>
+                <p className="text-ice leading-relaxed">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 md:mt-6 rounded-card border border-dashed border-star-light/30 p-6 sm:p-8 md:flex md:items-center md:justify-between md:gap-10">
+          <div className="flex gap-3">
+            <span className="grid place-items-center shrink-0 w-7 h-7 rounded-full border border-star-light/45 text-ice">
+              <X aria-hidden="true" className="w-4 h-4" strokeWidth={3} />
+            </span>
+            <p className="text-lg font-bold text-frost leading-snug">
+              No es para ti si buscas ingresos rápidos o garantizados.
+            </p>
+          </div>
+          <div className="mt-5 md:mt-0 md:shrink-0">
+            <p className="text-ice text-sm mb-3">Empezar es fácil. Ganar exige:</p>
+            <ul className="flex flex-wrap gap-2">
+              {['Método', 'Tiempo', 'Algo de capital'].map((t) => (
+                <li key={t} className="rounded-full bg-space-800 border border-star-light/30 px-4 py-2 text-sm font-bold text-frost">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Tres formas de empezar */}
       <section id="opciones" className="max-w-5xl mx-auto px-3 sm:px-6 py-14 border-t border-star-light/15">
         <h2 className="text-2xl md:text-3xl font-extrabold mb-10 text-center">Tres formas de empezar</h2>
@@ -426,7 +479,7 @@ export default function DropshippingMentoria() {
               <Video className="w-8 h-8 text-teal-300 mb-4" />
               <h3 className="text-lg font-extrabold mb-1">Mentoría 1 a 1</h3>
               <p className="label-mono !text-signal-teal mb-4">
-                {MENTORIA.precio} {MENTORIA.periodo}
+                {MENTORIA.precio} {MENTORIA.periodo} <span className="whitespace-nowrap">({MENTORIA.precioUsd})</span>
               </p>
               <p className="text-ice text-sm mb-6 flex-1">
                 {MENTORIA.horasMes} horas al mes conmigo para revisar tu sistema, tus números y tus
@@ -535,59 +588,6 @@ export default function DropshippingMentoria() {
           Vender no es lo mismo que ganar: de ahí salen producto, envíos, devoluciones y pauta. Son mis
           resultados, no una promesa de los tuyos.
         </p>
-      </section>
-
-      {/* Para quién es */}
-      <section className="max-w-5xl mx-auto px-3 sm:px-6 py-16 border-t border-star-light/15">
-        <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-10 text-center">
-          ¿El Blueprint es <span className="whitespace-nowrap text-star-light [text-shadow:0_0_28px_rgba(62,123,255,0.6)]">para ti</span>?
-        </h2>
-        <ul className="grid md:grid-cols-2 gap-4 md:gap-6">
-          {FOR_YOU.map(({ icon: Icon, label, title, text }) => (
-            <li
-              key={label}
-              className="relative overflow-hidden rounded-card border border-star-light/45 bg-gradient-to-br from-star/35 via-space-800 to-space-800 p-6 sm:p-8 shadow-star"
-            >
-              <Icon
-                aria-hidden="true"
-                strokeWidth={1.25}
-                className="absolute right-5 top-5 w-14 h-14 text-star-light opacity-50"
-              />
-              <div className="relative">
-                <p className="inline-flex items-center gap-2 text-star-light text-sm font-bold mb-5">
-                  <span className="grid place-items-center w-7 h-7 rounded-full bg-star text-white">
-                    <Check aria-hidden="true" className="w-4 h-4" strokeWidth={3} />
-                  </span>
-                  {label}
-                </p>
-                <h3 className="text-2xl md:text-[1.75rem] font-extrabold leading-tight text-frost mb-3">
-                  {title}
-                </h3>
-                <p className="text-ice leading-relaxed">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-4 md:mt-6 rounded-card border border-dashed border-star-light/30 p-6 sm:p-8 md:flex md:items-center md:justify-between md:gap-10">
-          <div className="flex gap-3">
-            <span className="grid place-items-center shrink-0 w-7 h-7 rounded-full border border-star-light/45 text-ice">
-              <X aria-hidden="true" className="w-4 h-4" strokeWidth={3} />
-            </span>
-            <p className="text-lg font-bold text-frost leading-snug">
-              No es para ti si buscas ingresos rápidos o garantizados.
-            </p>
-          </div>
-          <div className="mt-5 md:mt-0 md:shrink-0">
-            <p className="text-ice text-sm mb-3">Empezar es fácil. Ganar exige:</p>
-            <ul className="flex flex-wrap gap-2">
-              {['Método', 'Tiempo', 'Algo de capital'].map((t) => (
-                <li key={t} className="rounded-full bg-space-800 border border-star-light/30 px-4 py-2 text-sm font-bold text-frost">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
       </section>
 
       {/* Cómo pagar */}

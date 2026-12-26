@@ -36,7 +36,7 @@ export interface PageSeo {
   tool?: { name: string; category: string };
   /** Solo landings: genera FAQPage y Service. */
   faq?: 'dropshipping' | 'mentoria';
-  service?: { name: string; price: string };
+  service?: { name: string; price: string; currency: string };
 }
 
 const LASTMOD = '2026-10-24';
@@ -89,7 +89,7 @@ export const PAGES: PageSeo[] = [
 <h2>Tres formas de empezar</h2>
 <h3>1. Grupo ${GRUPO_NOMBRE} (gratis)</h3><p>Un grupo de WhatsApp para preguntar lo básico sin pena, recibir una lección por semana y enterarte de las clases en vivo. Es el lugar para quien todavía no sabe qué vender.</p>
 <h3>2. ${BLUEPRINT.nombre} (${BLUEPRINT.precio}, pago único)</h3><p>Una guía de 40 páginas y un mapa resumido en una imagen. Te dice en qué orden hacer las cosas, desde elegir qué vender hasta medir tus primeras ventas. Pagas por llave Bre-B y te lo envío el mismo día que confirmo tu pago.</p>
-<h3>3. Mentoría 1 a 1 (${MENTORIA.precio} ${MENTORIA.periodo})</h3><p>${MENTORIA.horasMes} horas al mes conmigo para revisar tu sistema, tus números y tus tareas. Hay ${MENTORIA.cupos} cupos. <a href="/empieza-aqui-tu-mentoria">Ver la mentoría</a>.</p>
+<h3>3. Mentoría 1 a 1 (${MENTORIA.precio} COP ${MENTORIA.periodo}, ${MENTORIA.precioUsd})</h3><p>${MENTORIA.horasMes} horas al mes conmigo para revisar tu sistema, tus números y tus tareas. Hay ${MENTORIA.cupos} cupos. <a href="/empieza-aqui-tu-mentoria">Ver la mentoría</a>.</p>
 <h2>Qué hay dentro del Blueprint</h2>
 <p>Etapa 00: qué voy a vender, entre producto físico, artesanía, producto digital o servicio. Etapas 01 a 04: si estás listo, tu oferta y tu precio, tu marca y dónde te van a comprar. Etapas 05 y 06: contenido y marketing. Etapas 07 a 09: confirmar cada venta, acompañar al cliente y entregar bien. Etapa 10: cómo multiplicar lo que ya funciona. Al final: los números del negocio, un plan de 4 semanas y una lista para revisar antes de publicar.</p>
 <h2>Quién es Samuel González</h2>
@@ -101,17 +101,17 @@ export const PAGES: PageSeo[] = [
     path: '/empieza-aqui-tu-mentoria',
     kind: 'landing',
     title: 'Mentoría Privada 1 a 1 para Vender en Internet | Samuel González',
-    description: `Acompañamiento 1 a 1 para vender en internet un producto o un servicio: ${MENTORIA.horasMes} horas al mes, tareas, plan de entrenamiento y revisión de tus números. ${MENTORIA.precio} ${MENTORIA.periodo}.`,
+    description: `Acompañamiento 1 a 1 para vender en internet un producto o un servicio: ${MENTORIA.horasMes} horas al mes, tareas, plan de entrenamiento y revisión de tus números. ${MENTORIA.precio} COP ${MENTORIA.periodo}.`,
     h1: 'Deja de probar solo. Vende en internet con acompañamiento',
     lastmod: LASTMOD,
     priority: '0.9',
     changefreq: 'monthly',
     faq: 'mentoria',
-    service: { name: 'Mentoría privada 1 a 1 para vender en internet', price: String(MENTORIA.precio).replace(/[^0-9.]/g, '') },
+    service: { name: 'Mentoría privada 1 a 1 para vender en internet', price: String(MENTORIA.valorCop), currency: 'COP' },
     body: `
 <p>${MENTORIA.horasMes} horas al mes conmigo para decidir qué probar, qué apagar y qué escalar con tus propios números, con tareas y un plan de entrenamiento hecho para lo que vendes, sea un producto o un servicio.</p>
 <ul>
-<li>Inversión: ${MENTORIA.precio} ${MENTORIA.periodo} (unos ${MENTORIA.precioHora} por hora)</li>
+<li>Inversión: ${MENTORIA.precio} COP ${MENTORIA.periodo}, o ${MENTORIA.precioUsd} (${MENTORIA.precioHora} por hora)</li>
 <li>${MENTORIA.horasMes} horas de sesiones privadas al mes, siempre 1 a 1 por videollamada</li>
 <li>${MENTORIA.cupos} cupos al mes</li>
 <li>Se renueva mes a mes, sin compromiso de varios meses</li>

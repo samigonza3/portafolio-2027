@@ -14,9 +14,11 @@ export const BLUEPRINT = {
 };
 
 export const MENTORIA = {
-  precio: 'USD 299',
+  precio: '$449.000',
+  precioUsd: 'USD 129',
+  valorCop: 449000, // para los datos estructurados
   periodo: 'al mes',
-  precioHora: 'unos USD 75',
+  precioHora: 'unos $112.000',
   horasMes: 4,
   cupos: 10,
 };

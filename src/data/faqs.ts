@@ -2,7 +2,7 @@
 // la página (React) como el prerender (datos estructurados FAQPage).
 import { MENTORIA } from './oferta';
 
-const PRECIO = `${MENTORIA.precio} ${MENTORIA.periodo}`;
+const PRECIO = `${MENTORIA.precio} COP ${MENTORIA.periodo} (${MENTORIA.precioUsd})`;
 
 export const FAQS_DROPSHIPPING = [
   {

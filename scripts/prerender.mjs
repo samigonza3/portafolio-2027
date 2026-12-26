@@ -116,7 +116,7 @@ function graphFor(page) {
       provider: { '@id': PERSON_ID },
       areaServed: ['CO', 'Latinoamérica'],
       url,
-      offers: { '@type': 'Offer', price: page.service.price, priceCurrency: 'USD', url },
+      offers: { '@type': 'Offer', price: page.service.price, priceCurrency: page.service.currency, url },
     });
   }
   if (page.tool && !page.canonicalPath) {

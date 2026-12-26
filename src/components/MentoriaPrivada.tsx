@@ -36,7 +36,7 @@ import { FAQS_MENTORIA as FAQS } from '../data/faqs';
 // el mismo formulario de reserva de /vender-en-internet.
 // ============================================================
 
-const PRECIO = `${MENTORIA.precio} ${MENTORIA.periodo}`;
+const PRECIO = `${MENTORIA.precio} COP ${MENTORIA.periodo}, o ${MENTORIA.precioUsd}`;
 
 const PASOS = [
   {
@@ -57,7 +57,7 @@ const PASOS = [
     icon: CreditCard,
     cuando: 'Antes de arrancar',
     titulo: 'Confirmas tu cupo',
-    texto: `Pagas el mes (${MENTORIA.precio}) y agendamos tus sesiones. Los cupos se asignan en orden de confirmación.`,
+    texto: `Pagas el mes (${MENTORIA.precio} COP o ${MENTORIA.precioUsd}) y agendamos tus sesiones. Los cupos se asignan en orden de confirmación.`,
   },
   {
     icon: Stethoscope,
@@ -204,12 +204,12 @@ export default function MentoriaPrivada() {
           </div>
           <div className="grid grid-cols-3 max-w-2xl mx-auto rounded-2xl border border-teal-400/25 bg-space-900/70 divide-x divide-star-light/15">
             {[
-              { v: MENTORIA.precio, l: MENTORIA.periodo },
+              { v: MENTORIA.precio, l: `${MENTORIA.periodo} · ${MENTORIA.precioUsd}` },
               { v: `${MENTORIA.horasMes} h`, l: 'de sesiones al mes' },
               { v: String(MENTORIA.cupos), l: 'cupos al mes' },
             ].map((s) => (
               <div key={s.l} className="px-3 py-4 sm:py-5">
-                <p className="font-display font-bold text-2xl sm:text-3xl text-frost">{s.v}</p>
+                <p className="font-display font-bold text-lg sm:text-3xl text-frost">{s.v}</p>
                 <p className="text-muted text-[11px] sm:text-xs mt-1">{s.l}</p>
               </div>
             ))}
@@ -316,8 +316,9 @@ export default function MentoriaPrivada() {
                 <p className="label-mono !text-teal-300 mb-2">Mentoría privada</p>
                 <p className="font-display font-bold text-4xl md:text-5xl">
                   {MENTORIA.precio}
-                  <span className="text-muted text-lg md:text-xl font-sans font-semibold"> / mes</span>
+                  <span className="text-muted text-lg md:text-xl font-sans font-semibold"> COP / mes</span>
                 </p>
+                <p className="text-ice text-sm mt-2">Desde otro país: {MENTORIA.precioUsd} al mes</p>
               </div>
               <a href="#reservar" className={btnTeal}>
                 Reservar mi cupo <ArrowRight className="w-4 h-4" />
