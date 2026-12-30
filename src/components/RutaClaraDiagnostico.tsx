@@ -1491,7 +1491,7 @@ function EnlaceCta({ url, className, children, onClick }: { url: string; classNa
 function Portada() {
   return (
     <div className="mb-9">
-      <h1 className="text-[1.75rem] sm:text-4xl md:text-[2.75rem] font-extrabold leading-[1.1] tracking-tight text-balance">
+      <h1 className="text-[1.75rem] sm:text-4xl md:text-[2.75rem] font-extrabold leading-[1.1] sm:leading-[1.12] tracking-tight text-balance">
         Descubre qué te falta para <span className="glow">vender en internet</span> lo que ya sabes hacer
       </h1>
       <p className="mt-4 text-base sm:text-lg text-ice leading-relaxed">
