@@ -1394,7 +1394,7 @@ const esExterno = (url: string) => /^https?:\/\//.test(url);
 const ESTADOS: Record<Estado, { label: string; cls: string; Icon: typeof CheckCircle2 }> = {
   bueno: { label: 'Bien', cls: 'text-signal-teal border-signal-teal/30 bg-signal-teal/10', Icon: CheckCircle2 },
   atencion: { label: 'Atención', cls: 'text-signal-amber border-signal-amber/30 bg-signal-amber/10', Icon: AlertTriangle },
-  critico: { label: 'Crítico', cls: 'text-[#FF8A8A] border-[#FF8A8A]/30 bg-[#FF8A8A]/10', Icon: XCircle },
+  critico: { label: 'Crítico', cls: 'text-signal-coral border-signal-coral/30 bg-signal-coral/10', Icon: XCircle },
 };
 
 function EstadoBadge({ estado }: { estado: Estado }) {
@@ -1415,7 +1415,7 @@ function Anillo({ score }: { score: number }) {
   const circ = 2 * Math.PI * 52;
   return (
     <svg viewBox="0 0 128 128" className="w-32 h-32 shrink-0" role="img" aria-label={`Puntaje global ${score} de 100`}>
-      <circle cx="64" cy="64" r={52} fill="none" stroke="#122048" strokeWidth="10" />
+      <circle cx="64" cy="64" r={52} fill="none" stroke="rgb(var(--c-space-700))" strokeWidth="10" />
       <circle
         cx="64"
         cy="64"
@@ -1429,10 +1429,10 @@ function Anillo({ score }: { score: number }) {
         transform="rotate(-90 64 64)"
         style={{ transition: 'stroke-dashoffset 1s ease-out' }}
       />
-      <text x="64" y="66" textAnchor="middle" fill="#F4F7FF" fontSize="30" fontWeight="800" fontFamily="Montserrat, sans-serif">
+      <text x="64" y="66" textAnchor="middle" fill="rgb(var(--c-frost))" fontSize="30" fontWeight="800" fontFamily="Montserrat, sans-serif">
         {score}
       </text>
-      <text x="64" y="86" textAnchor="middle" fill="#8B9BC7" fontSize="11" fontFamily="Montserrat, sans-serif">
+      <text x="64" y="86" textAnchor="middle" fill="rgb(var(--c-muted))" fontSize="11" fontFamily="Montserrat, sans-serif">
         de 100
       </text>
     </svg>
@@ -1445,14 +1445,14 @@ function Pantalla({ children, center = false }: { children: ReactNode; center?: 
       <div
         className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
-        style={{ background: 'radial-gradient(ellipse 70% 45% at 50% -5%, rgba(27,46,102,.9), transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 70% 45% at 50% -5%, rgb(var(--c-nebula) / .9), transparent 70%)' }}
       />
       <div
         className="absolute inset-0 pointer-events-none opacity-40"
         aria-hidden="true"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(127,168,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(127,168,255,.06) 1px, transparent 1px)',
+            'linear-gradient(rgb(var(--c-star-light) / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-star-light) / .06) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
           maskImage: 'radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 75%)',
           WebkitMaskImage: 'radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 75%)',
@@ -1486,9 +1486,25 @@ function EnlaceCta({ url, className, children, onClick }: { url: string; classNa
   );
 }
 
+// Título y subtítulo de la landing: van sobre la primera pregunta, para que se
+// entienda qué se logra sin sumar un clic antes de empezar.
+function Portada() {
+  return (
+    <div className="mb-9">
+      <h1 className="text-[1.75rem] sm:text-4xl md:text-[2.75rem] font-extrabold leading-[1.1] tracking-tight text-balance">
+        Descubre qué te falta para <span className="glow">vender en internet</span> lo que ya sabes hacer
+      </h1>
+      <p className="mt-4 text-base sm:text-lg text-ice leading-relaxed">
+        Cuéntame qué haces y en qué punto estás. En unos 4 minutos sabrás qué resolver primero y tendrás un plan de 14 días
+        para avanzar sin dejar tu trabajo. Es gratis.
+      </p>
+    </div>
+  );
+}
+
 // ---------- Componente principal ----------
 
-type Vista = 'intro' | 'quiz' | 'captura' | 'cargando' | 'resultado';
+type Vista = 'quiz' | 'captura' | 'cargando' | 'resultado';
 
 interface EstadoGuardado {
   pantalla: Vista;
@@ -1507,7 +1523,7 @@ interface RutaClaraDiagnosticoProps {
 export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoProps = {}) {
   const guardado = useMemo(() => leerStorage<EstadoGuardado>(STORAGE_KEY), []);
   const [vista, setVista] = useState<Vista>(
-    guardado && (guardado.pantalla === 'quiz' || guardado.pantalla === 'captura') ? guardado.pantalla : 'intro',
+    guardado?.pantalla === 'captura' ? 'captura' : 'quiz',
   );
   const [idx, setIdx] = useState<number>(guardado?.idx ?? 0);
   const [respuestas, setRespuestas] = useState<Respuestas>(guardado?.r ?? {});
@@ -1549,6 +1565,8 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
   }, []);
 
   function responder(p: Pregunta, valor: string) {
+    // El título y la primera pregunta comparten pantalla: responderla es empezar.
+    if (idx === 0 && respuestas[p.id] === undefined) track('rc_inicio', utmsActuales());
     const nuevas: Respuestas = { ...respuestas, [p.id]: valor };
     // Si cambia la etapa, el obstáculo previo puede no existir en la nueva rama.
     if (p.id === 'etapa' && respuestas.etapa !== valor) {
@@ -1605,62 +1623,14 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
   });
 
   function atras() {
-    if (idx === 0) setVista('intro');
-    else setIdx(idx - 1);
+    if (idx > 0) setIdx(idx - 1);
   }
 
   function reiniciar() {
     setRespuestas({});
     setIdx(0);
     setDiagnostico(null);
-    setVista('intro');
-  }
-
-  // ----- Intro -----
-  if (vista === 'intro') {
-    return (
-      <Pantalla center>
-        <div className="space-y-8">
-          <span className="eyebrow">{CONFIG.marca}</span>
-          <h1 className="text-4xl md:text-5xl font-extrabold leading-[1.05]">
-            Descubre qué está frenando <span className="glow">tus ventas</span>, con tus propios números.
-          </h1>
-          <p className="text-lg text-ice max-w-xl">
-            Respondes según lo que vendes o quieres vender: un producto, una artesanía, algo digital o un servicio. Si ya
-            vendes, el diagnóstico calcula tu conversión, tu costo por venta y tu retorno, y te dice dónde está tu cuello de botella real.
-          </p>
-          <div className="grid sm:grid-cols-3 gap-3">
-            {[
-              ['13 a 17 preguntas', 'según tu etapa'],
-              ['4 minutos', 'con números aproximados'],
-              ['Plan de 14 días', 'para tu punto más débil'],
-            ].map(([titulo, sub]) => (
-              <div key={titulo} className="rounded-2xl border border-star-light/15 bg-space-800/70 px-4 py-3">
-                <p className="font-extrabold text-frost">{titulo}</p>
-                <p className="text-sm text-muted">{sub}</p>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              className="btn-star"
-              onClick={() => {
-                track('rc_inicio', utmsActuales());
-                setIdx(0);
-                setVista('quiz');
-              }}
-            >
-              Empezar mi diagnóstico <ArrowRight className="w-4 h-4" />
-            </button>
-            <p className="text-sm text-muted">Sirve si ya vendes y también si apenas vas a empezar.</p>
-          </div>
-          <p className="text-xs text-muted border-t border-star-light/10 pt-6">
-            Construido por Samuel González con más de 15 años en Meta, Google, TikTok y Microsoft Ads y una maestría en
-            Tecnologías de la Información para la Analítica de Datos. Sin promesas de cifras: si no es tu momento, el resultado te lo dice.
-          </p>
-        </div>
-      </Pantalla>
-    );
+    setVista('quiz');
   }
 
   // ----- Quiz -----
@@ -1691,29 +1661,38 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
     const texto = variante?.texto ?? pregunta.texto;
     const ayuda = variante?.ayuda ?? pregunta.ayuda;
     const valor = respuestas[pregunta.id];
-    const total = visibles.length;
+    // Hasta saber la etapa no se conoce la rama: el total sería engañoso (4 en vez de 13 a 17).
+    const conRama = ramaDe(respuestas) !== null;
+    const tramos = conRama ? visibles.length : 13;
     const pideSelector = pregunta.tipo === 'pais' && (valor === 'latam' || valor === 'fuera');
+
+    const primera = idx === 0;
 
     return (
       <Pantalla>
+        {primera && <Portada />}
         <div className="flex gap-1" aria-hidden="true">
-          {visibles.map((p, i) => (
+          {Array.from({ length: tramos }, (_, i) => (
             <span
-              key={p.id + i}
+              key={i}
               className={`h-1 flex-1 rounded-full transition-colors ${i <= idx ? 'bg-star' : 'bg-space-700'}`}
             />
           ))}
         </div>
         <div className="flex items-center justify-between mt-3">
-          <button onClick={atras} className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-frost py-2">
-            <ArrowLeft className="w-3.5 h-3.5" /> Atrás
-          </button>
-          <span className="text-xs text-muted">
-            Pregunta {idx + 1} de {total}
+          {primera ? (
+            <span className="text-xs font-semibold text-muted py-2">{CONFIG.marca}</span>
+          ) : (
+            <button onClick={atras} className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-frost py-2">
+              <ArrowLeft className="w-3.5 h-3.5" /> Atrás
+            </button>
+          )}
+          <span className="text-xs text-muted shrink-0">
+            Pregunta {idx + 1}{conRama && ` de ${tramos}`}
           </span>
         </div>
 
-        <div key={pregunta.id} className="mt-8 animate-[fadein_.4s_ease-out_both]">
+        <div key={pregunta.id} className={`${primera ? 'mt-5' : 'mt-8'} animate-[fadein_.4s_ease-out_both]`}>
           <h2 className="text-2xl md:text-3xl font-extrabold leading-tight text-balance">{texto}</h2>
           {ayuda && <p className="mt-2 text-muted">{ayuda}</p>}
 
@@ -1725,7 +1704,7 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
                   <button key={o.v} onClick={() => responder(pregunta, o.v)} className={`${CLS_OPCION} ${activa ? CLS_OPCION_ON : CLS_OPCION_OFF}`}>
                     <span
                       className={`text-xs font-bold w-7 h-7 grid place-items-center rounded-lg border ${
-                        activa ? 'bg-star border-star text-frost' : 'border-star-light/20 text-muted'
+                        activa ? 'bg-star border-star text-white' : 'border-star-light/20 text-muted'
                       }`}
                     >
                       {String.fromCharCode(65 + i)}
@@ -1774,7 +1753,7 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
                     >
                       <span
                         className={`w-6 h-6 grid place-items-center rounded-md border ${
-                          activa ? 'bg-star border-star' : 'border-star-light/25'
+                          activa ? 'bg-star border-star text-white' : 'border-star-light/25'
                         }`}
                       >
                         {activa && <Check className="w-4 h-4" />}
@@ -1840,6 +1819,12 @@ export default function RutaClaraDiagnostico({ onLead }: RutaClaraDiagnosticoPro
             <p className="mt-6 text-[11px] text-muted hidden sm:block">Puedes responder con las teclas A, B, C…</p>
           )}
         </div>
+        {primera && (
+          <p className="mt-10 text-xs text-muted border-t border-star-light/15 pt-6">
+            Construido por Samuel González con más de 15 años en Meta, Google, TikTok y Microsoft Ads y una maestría en
+            Tecnologías de la Información para la Analítica de Datos. Sin promesas de cifras: si no es tu momento, el resultado te lo dice.
+          </p>
+        )}
       </Pantalla>
     );
   }
@@ -1950,7 +1935,9 @@ function Captura({
         <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-frost py-2">
           <ArrowLeft className="w-3.5 h-3.5" /> Atrás
         </button>
-        <span className="eyebrow">Diagnóstico listo</span>
+        <div>
+          <span className="eyebrow">Diagnóstico listo</span>
+        </div>
         <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Tus números ya están cruzados.</h2>
         <p className="text-ice">
           Déjame tus datos para mostrarte el resultado y enviarte una copia, porque vas a querer volver a revisarlo.
@@ -2016,7 +2003,7 @@ function Captura({
           </span>
         </label>
         {error && (
-          <p role="alert" className="text-sm font-semibold text-[#FF8A8A]">
+          <p role="alert" className="text-sm font-semibold text-signal-coral">
             {error}
           </p>
         )}
@@ -2053,7 +2040,7 @@ function Cargando({ onDone }: { onDone: () => void }) {
   return (
     <Pantalla center>
       <div className="space-y-8">
-        <div className="mx-auto">
+        <div className="flex justify-center">
           <Anillo score={Math.round(progreso * 100)} />
         </div>
         <div className="text-center space-y-2">
@@ -2070,7 +2057,7 @@ function Cargando({ onDone }: { onDone: () => void }) {
             >
               <span
                 className={`w-5 h-5 grid place-items-center rounded-full border text-[11px] ${
-                  i < actual ? 'bg-star border-star' : i === actual ? 'border-star shadow-star' : 'border-star-light/20'
+                  i < actual ? 'bg-star border-star text-white' : i === actual ? 'border-star shadow-star' : 'border-star-light/20'
                 }`}
               >
                 {i < actual && <Check className="w-3 h-3" />}
@@ -2225,8 +2212,8 @@ function Resultado({
               Tu habilidad más baja hoy: <strong className="text-frost">{habilidadMasBaja(respuestas)}</strong>.
             </p>
           )}
-          <div className="rounded-xl border border-dashed border-[#FF8A8A]/50 bg-[#FF8A8A]/5 p-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF8A8A]">Lo que NO deberías hacer ahora</p>
+          <div className="rounded-xl border border-dashed border-signal-coral/50 bg-signal-coral/5 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-signal-coral">Lo que NO deberías hacer ahora</p>
             <p className="mt-2 text-sm text-frost">{info.noHacer}</p>
           </div>
           <div>
@@ -2279,7 +2266,7 @@ function Resultado({
                   <div className="flex flex-col items-center">
                     <span
                       className={`mt-1.5 w-3 h-3 rounded-full shrink-0 ${
-                        actual ? 'bg-signal-amber shadow-[0_0_0_5px_rgba(255,178,94,.2)]' : pasada ? 'bg-muted' : 'bg-space-700'
+                        actual ? 'bg-signal-amber shadow-[0_0_0_5px_rgb(var(--c-amber)/.2)]' : pasada ? 'bg-muted' : 'bg-space-700'
                       }`}
                     />
                     {n < 5 && <span className="w-px flex-1 bg-star-light/15 my-1" />}

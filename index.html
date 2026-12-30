@@ -52,10 +52,16 @@
     <meta charset="UTF-8" />
     <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Tema: oscuro por defecto; aplica el claro guardado antes de pintar para evitar parpadeo (ver useTema en App.tsx). -->
+    <!-- Tema: oscuro por defecto; aplica el claro guardado antes de pintar para evitar parpadeo (ver useTema en App.tsx).
+         El diagnóstico va al revés: claro por defecto y con su propia preferencia. -->
     <script>
       try {
-        if (localStorage.getItem('theme') === 'light' && !/^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|herramientas\/foundational-docs|google-ads-checklist|recursos\/google-ads-checklist)\/?$/.test(location.pathname)) {
+        if (/^\/(diagnostico|recursos\/ruta-clara)\/?$/.test(location.pathname)) {
+          var temaDiagnostico = null;
+          try { temaDiagnostico = localStorage.getItem('theme-diagnostico'); } catch (e) {}
+          document.documentElement.setAttribute('data-theme', temaDiagnostico === 'dark' ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-paleta', 'papel');
+        } else if (localStorage.getItem('theme') === 'light' && !/^\/(vender-en-internet|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|herramientas\/foundational-docs|google-ads-checklist|recursos\/google-ads-checklist)\/?$/.test(location.pathname)) {
           document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (e) {}

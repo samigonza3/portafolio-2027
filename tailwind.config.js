@@ -33,6 +33,7 @@ export default {
         signal: {
           teal: 'rgb(var(--c-teal) / <alpha-value>)',
           amber: 'rgb(var(--c-amber) / <alpha-value>)',
+          coral: 'rgb(var(--c-coral) / <alpha-value>)',
         },
       },
       borderRadius: {

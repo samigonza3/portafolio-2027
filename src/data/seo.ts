@@ -125,13 +125,14 @@ export const PAGES: PageSeo[] = [
     title: 'Diagnóstico Gratis para Vender en Internet | Samuel González',
     description:
       'Responde según lo que vendes o quieres vender: producto, artesanía, algo digital o servicio. El diagnóstico calcula tu conversión, tu costo por venta y tu retorno, y te da un plan de 14 días para tu cuello de botella.',
-    h1: 'Descubre qué está frenando tus ventas en internet, con tus propios números',
+    h1: 'Descubre qué te falta para vender en internet lo que ya sabes hacer',
     lastmod: LASTMOD,
     priority: '0.8',
     changefreq: 'monthly',
     tool: { name: 'Diagnóstico para Vender en Internet (Ruta Clara)', category: 'BusinessApplication' },
     body: `
-<p>Respondes sobre lo que vendes, tus visitas, ventas, pauta, herramientas y habilidades. El diagnóstico calcula tu conversión, tu costo por venta y tu retorno, y te dice dónde está tu cuello de botella real.</p>
+<p>Cuéntame qué haces y en qué punto estás. En unos 4 minutos sabrás qué resolver primero y tendrás un plan de 14 días para avanzar sin dejar tu trabajo. Es gratis.</p>
+<p>Si ya vendes, respondes sobre lo que vendes, tus visitas, ventas, pauta, herramientas y habilidades. El diagnóstico calcula tu conversión, tu costo por venta y tu retorno, y te dice dónde está tu cuello de botella real.</p>
 <ul><li>13 a 17 preguntas según tu etapa</li><li>4 minutos con números aproximados</li><li>Plan de 14 días para tu punto más débil</li></ul>
 <p>Gratis. Si luego quieres acompañamiento, mira la <a href="/empieza-aqui-tu-mentoria">mentoría privada</a>.</p>`,
   },

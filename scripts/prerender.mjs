@@ -214,7 +214,7 @@ function headBlock({ title, description, path, noindex, ogType = 'website', grap
 
 // Contenido estático visible: se muestra solo hasta que React monta la app.
 const SHELL_STYLE =
-  '<style>#root .pre{background:#040817;color:#dbe4ff;font-family:system-ui,sans-serif;line-height:1.6;min-height:100vh;padding:24px;max-width:860px;margin:0 auto}#root .pre a{color:#7fa8ff}#root .pre nav a{margin-right:14px}</style>';
+  '<style>#root .pre{background:#040817;color:#dbe4ff;font-family:system-ui,sans-serif;line-height:1.6;min-height:100vh;padding:24px;max-width:860px;margin:0 auto}#root .pre a{color:#7fa8ff}#root .pre nav a{margin-right:14px}html[data-theme=light] #root .pre{background:transparent;color:#36415e}html[data-theme=light] #root .pre a{color:#1e50e6}</style>';
 
 // Páginas tipo landing: su versión estática también va solo con el logo.
 const SOLO_LOGO = ['/diagnostico', '/recursos/ruta-clara', '/herramientas/foundational-docs'];

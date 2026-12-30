@@ -539,34 +539,44 @@ function HerramientaLink({
 // Oscuro por defecto. La preferencia se guarda en localStorage ('theme') y
 // se aplica en <html data-theme> (index.html la aplica antes de pintar para
 // evitar parpadeo). Algunas rutas con paleta propia se fuerzan a oscuro.
-const FORZAR_OSCURO = /^\/(vender-en-internet|diagnostico|recursos\/ruta-clara|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|herramientas\/foundational-docs|google-ads-checklist|recursos\/google-ads-checklist)\/?$/;
+const FORZAR_OSCURO = /^\/(vender-en-internet|empieza-aqui-tu-mentoria|reservar-espacio|admin\/calendario|herramientas\/text-reader|herramientas\/foundational-docs|google-ads-checklist|recursos\/google-ads-checklist)\/?$/;
+// El diagnóstico arranca en claro (paleta papel de la marca) y guarda su
+// preferencia aparte, para no cambiar el tema del resto del sitio.
+const CLARO_POR_DEFECTO = /^\/(diagnostico|recursos\/ruta-clara)\/?$/;
 
 type Tema = 'dark' | 'light';
 
-function leerTema(): Tema {
+function leerTema(clave: string, porDefecto: Tema): Tema {
   try {
-    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    const guardado = localStorage.getItem(clave);
+    return guardado === 'light' || guardado === 'dark' ? guardado : porDefecto;
   } catch {
-    return 'dark';
+    return porDefecto;
   }
 }
 
 function useTema() {
-  const [tema, setTema] = useState<Tema>(leerTema);
+  const [temaSitio, setTemaSitio] = useState<Tema>(() => leerTema('theme', 'dark'));
+  const [temaDiagnostico, setTemaDiagnostico] = useState<Tema>(() => leerTema('theme-diagnostico', 'light'));
   const { pathname } = useLocation();
+  const papel = CLARO_POR_DEFECTO.test(pathname);
+  const tema = papel ? temaDiagnostico : temaSitio;
   const forzado = FORZAR_OSCURO.test(pathname);
 
   useEffect(() => {
     const efectivo = forzado ? 'dark' : tema;
     document.documentElement.dataset.theme = efectivo;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', efectivo === 'light' ? '#FFFFFF' : '#040817');
-  }, [tema, forzado]);
+    if (papel) document.documentElement.dataset.paleta = 'papel';
+    else delete document.documentElement.dataset.paleta;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', efectivo === 'light' ? (papel ? '#F5F6F2' : '#FFFFFF') : '#040817');
+  }, [tema, forzado, papel]);
 
   const alternar = () => {
     const next: Tema = tema === 'dark' ? 'light' : 'dark';
-    setTema(next);
+    if (papel) setTemaDiagnostico(next);
+    else setTemaSitio(next);
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem(papel ? 'theme-diagnostico' : 'theme', next);
     } catch {
       /* sin almacenamiento: el tema dura solo esta visita */
     }
@@ -679,13 +689,14 @@ function HerramientasMenu() {
 }
 
 // Cabecera de las herramientas tipo landing (diagnóstico y documentos fundacionales): solo el logo, que lleva al inicio.
-function CabeceraLogo() {
+function CabeceraLogo({ children }: { children?: React.ReactNode }) {
   return (
     <header className="bg-space-950 border-b border-star-light/15">
-      <div className="h-16 px-6 flex items-center justify-center">
+      <div className="relative h-16 px-6 flex items-center justify-center">
         <Link to="/" className="font-sans font-extrabold text-lg tracking-tight text-frost whitespace-nowrap">
           Samuel González
         </Link>
+        {children && <div className="absolute right-4 sm:right-6">{children}</div>}
       </div>
     </header>
   );
@@ -1519,7 +1530,13 @@ export default function App() {
     <>
       <ScrollToTop />
       <RouteMeta />
-      {soloLogo ? <CabeceraLogo /> : !isLandingPage && <NavBar tema={tema} alternar={alternar} forzado={forzado} />}
+      {soloLogo ? (
+        <CabeceraLogo>
+          {CLARO_POR_DEFECTO.test(location.pathname) && <ThemeToggle tema={tema} alternar={alternar} />}
+        </CabeceraLogo>
+      ) : (
+        !isLandingPage && <NavBar tema={tema} alternar={alternar} forzado={forzado} />
+      )}
       <Suspense fallback={<div className="min-h-screen bg-space-950" />}>
         <Routes>
           <Route path="/" element={<HomePage />} />

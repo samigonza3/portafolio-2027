@@ -57,6 +57,7 @@
   --c-muted: 139 155 199;
   --c-teal: 62 231 196;
   --c-amber: 255 178 94;
+  --c-coral: 255 138 138;
   --star-dot: 127, 168, 255;
   --star-head: 220, 232, 255;
   color-scheme: dark;
@@ -74,9 +75,29 @@ html[data-theme='light'] {
   --c-muted: 95 110 150;
   --c-teal: 14 150 122;
   --c-amber: 196 112 18;
+  --c-coral: 179 38 30;
   --star-dot: 62, 123, 255;
   --star-head: 62, 123, 255;
   color-scheme: light;
+}
+
+/* Paleta papel de la marca (guía oficial, modo Papel blanco), la misma del modo
+   claro de la app de mentoría. Hoy solo la usa el diagnóstico. */
+html[data-theme='light'][data-paleta='papel'] {
+  --c-space-950: 245 246 242;
+  --c-space-900: 255 255 255;
+  --c-space-800: 255 255 255;
+  --c-space-700: 214 222 242;
+  --c-star-light: 30 80 230;
+  --c-ice: 54 65 94;
+  --c-frost: 4 8 23;
+  --c-muted: 86 97 128;
+  --c-teal: 11 122 92;
+  --c-amber: 143 82 0;
+}
+html[data-theme='light'][data-paleta='papel'] .glow {
+  color: #1e50e6;
+  text-shadow: none;
 }
 
 html[data-theme='light'] .force-dark {
@@ -91,6 +112,7 @@ html[data-theme='light'] .force-dark {
   --c-muted: 139 155 199;
   --c-teal: 62 231 196;
   --c-amber: 255 178 94;
+  --c-coral: 255 138 138;
   color-scheme: dark;
   color: rgb(var(--c-frost));
 }
