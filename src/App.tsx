@@ -568,7 +568,7 @@ function useTema() {
     document.documentElement.dataset.theme = efectivo;
     if (papel) document.documentElement.dataset.paleta = 'papel';
     else delete document.documentElement.dataset.paleta;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', efectivo === 'light' ? (papel ? '#F5F6F2' : '#FFFFFF') : '#040817');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', papel ? '#0B1533' : efectivo === 'light' ? '#FFFFFF' : '#040817');
   }, [tema, forzado, papel]);
 
   const alternar = () => {
@@ -689,9 +689,10 @@ function HerramientasMenu() {
 }
 
 // Cabecera de las herramientas tipo landing (diagnóstico y documentos fundacionales): solo el logo, que lleva al inicio.
-function CabeceraLogo({ children }: { children?: React.ReactNode }) {
+// `contraste`: barra azul noche en los dos temas, para que se separe del fondo.
+function CabeceraLogo({ contraste = false, children }: { contraste?: boolean; children?: React.ReactNode }) {
   return (
-    <header className="bg-space-950 border-b border-star-light/15">
+    <header className={`border-b border-star-light/15 ${contraste ? 'force-dark bg-space-800' : 'bg-space-950'}`}>
       <div className="relative h-16 px-6 flex items-center justify-center">
         <Link to="/" className="font-sans font-extrabold text-lg tracking-tight text-frost whitespace-nowrap">
           Samuel González
@@ -1531,7 +1532,7 @@ export default function App() {
       <ScrollToTop />
       <RouteMeta />
       {soloLogo ? (
-        <CabeceraLogo>
+        <CabeceraLogo contraste={CLARO_POR_DEFECTO.test(location.pathname)}>
           {CLARO_POR_DEFECTO.test(location.pathname) && <ThemeToggle tema={tema} alternar={alternar} />}
         </CabeceraLogo>
       ) : (
